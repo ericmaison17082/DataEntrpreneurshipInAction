@@ -1,0 +1,24 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\chapter*{EXECUTIVE SUMMARY}
+\addcontentsline{toc}{chapter}{EXECUTIVE SUMMARY}
+
+\SF{} is a software platform for clinical operations and drug-cabinet management in small private Ear–Nose–Throat (ENT) clinics with 1–3 examination chairs in Hanoi. It takes images from any brand of standard endoscope, filters out blurry frames, suggests a draft description in ENT terminology for the doctor to approve with one tap, stores images for comparison across follow-up visits, links prescriptions to lot-level stock (First Expired, First Out – FEFO), and forecasts patient visits and drug demand 7 days ahead from the calendar and air quality. Every AI output is only a draft or reference suggestion; the doctor decides and remains responsible.
+
+\textbf{Problem.} Doctors in small clinics spend 3–5 minutes of paperwork on every endoscopy report, struggle to compare images across visits when paper reports get lost, and manage their drug cabinet with notebooks or Excel, leading to wrong stock levels, near-expiry drugs and stock-outs during pollution peaks. Hanoi and Ho Chi Minh City alone have \NTamClinics{} active ENT facilities \cite{S01,S22}; the electronic-prescription requirement for non-hospital facilities (Circular 26/2025/TT-BYT) adds pressure to digitize \cite{S20,S21}.
+
+\textbf{Evidence to date} (pre-seed stage; operational data are simulated and calibrated against real environmental data):
+\begin{itemize}
+\item Forecasting visits 1–7 days ahead (\NFcOrigins{}-week walk-forward backtest): mean error \NFcMaeRidgeCal{} visits/day, \NFcGainVsNaive\% lower than “same day last week” and only \NFcGapFloor\% above the theoretical limit. Weekly drug-demand error \NDrugWapeTd\% versus \NDrugWapeNaive\%.
+\item FEFO + forecast reduces drug inventory capital by \NInvValueRed\% (\NInvManualValue{} → \NInvFcValue{} million VND) at a \NInvFcFill\% prescription fill rate; at equal service level, inventory is \NInvEqLow–\NInvEqHigh\% lower. When a clinic buys in bulk and receives short-dated lots, FEFO avoids up to \NStressFefoSaving{} million VND of expired stock per year (assumed scenario).
+\item A working 4-module web demo on the public ENTRep endoscopy dataset (566 images, 286 patients) \cite{S11}.
+\end{itemize}
+
+\textbf{Business model.} Monthly SaaS subscription: Basic at \NPriceBasic{} thousand VND and Advanced at \NPriceAdv{} thousand VND per clinic. Estimated value to a clinic is about \NValueBase{} million VND/month, so the Advanced price is \NPriceShare\% of the value created. LTV/CAC \NLtvCac{}×, CAC payback \NPayback{} months (assumptions).
+
+\textbf{Market and financials.} SAM \NSamClinics{} small clinics (\NSamValue{} billion VND/year); year-3 target (SOM) \NSomClinics{} clinics, revenue \NRevBaseThree{} million VND, monthly operating break-even in month \NBreakevenBase{} of the base scenario.
+
+\textbf{The Ask.} \NAsk{} billion VND of pre-seed funding for \NAskRunway{} months to pilot with 2–3 clinics, complete the phase-1 product, and prepare the regulatory dossier for the clinical-reference features (phase 2).
+
+\textbf{Data transparency.} Environmental data (Open-Meteo), service prices, drug prices and endoscopy images are public data with sources. Visits, prescriptions and stock are \textbf{simulated} data, labelled \SIM{} throughout, and will be replaced by pilot data following the Test Cards in Chapter~\ref{ch:tangtruong}.
+\end{document}

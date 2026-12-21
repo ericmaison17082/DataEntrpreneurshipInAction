@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ent-copilot"
+version = "0.1.0"
+description = "Đồ án IT5305E: Trợ lý AI nội soi & tủ thuốc thông minh cho phòng khám TMH nhỏ"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]

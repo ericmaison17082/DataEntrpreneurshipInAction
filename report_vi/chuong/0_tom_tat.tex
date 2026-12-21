@@ -1,0 +1,24 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+\chapter*{TÓM TẮT DỰ ÁN}
+\addcontentsline{toc}{chapter}{TÓM TẮT DỰ ÁN}
+
+\SF{} là nền tảng phần mềm hỗ trợ vận hành lâm sàng và quản lý tủ thuốc cho các phòng khám Tai Mũi Họng (TMH) tư nhân quy mô 1–3 ghế khám tại Hà Nội. Sản phẩm nhận ảnh từ máy nội soi phổ thông của bất kỳ hãng nào, lọc khung hình mờ, gợi ý bản nháp mô tả theo thuật ngữ TMH để bác sĩ duyệt bằng một thao tác, lưu ảnh để so sánh giữa các lần tái khám, đồng thời gắn đơn thuốc với tồn kho theo lô (xuất lô hết hạn trước – FEFO) và dự báo nhu cầu khám, nhu cầu thuốc trước 7 ngày theo lịch và chất lượng không khí. Mọi đầu ra của AI chỉ là bản nháp hoặc gợi ý tham khảo; bác sĩ là người quyết định và chịu trách nhiệm.
+
+\textbf{Vấn đề.} Bác sĩ phòng khám nhỏ mất 3–5 phút hành chính cho mỗi phiếu nội soi, khó đối chiếu ảnh giữa các lần khám khi phiếu giấy thất lạc, và tự quản lý tủ thuốc bằng sổ hoặc Excel nên dễ sai tồn kho, để thuốc cận hạn hoặc thiếu thuốc vào mùa ô nhiễm. Riêng Hà Nội và TP.HCM có \NTamClinics{} cơ sở TMH đang hoạt động \cite{S01,S22}; quy định kê đơn điện tử với cơ sở khám chữa bệnh không phải bệnh viện (Thông tư 26/2025/TT-BYT) tạo thêm động lực số hóa \cite{S20,S21}.
+
+\textbf{Bằng chứng đến hôm nay} (giai đoạn pre-seed, dữ liệu vận hành là mô phỏng có hiệu chỉnh từ dữ liệu môi trường thật):
+\begin{itemize}
+\item Dự báo lượt khám 1–7 ngày tới (kiểm chứng lùi \NFcOrigins{} tuần): sai số trung bình \NFcMaeRidgeCal{} lượt/ngày, giảm \NFcGainVsNaive\% so với cách lấy số tuần trước và chỉ cách giới hạn lý thuyết \NFcGapFloor\%. Dự báo nhu cầu thuốc theo tuần sai số \NDrugWapeTd\% so với \NDrugWapeNaive\%.
+\item Tủ thuốc FEFO + dự báo giảm \NInvValueRed\% vốn tồn kho (\NInvManualValue{} → \NInvFcValue{} triệu đồng) với tỷ lệ đáp ứng đơn \NInvFcFill\%; ở cùng mức phục vụ, tồn kho giảm \NInvEqLow–\NInvEqHigh\%. Khi phòng khám mua theo đợt lớn và nhận lô ngắn hạn, FEFO tránh được tới \NStressFefoSaving{} triệu đồng thuốc hủy mỗi năm (kịch bản giả định).
+\item Web demo 4 phân hệ chạy được trên dữ liệu ảnh nội soi công khai ENTRep (566 ảnh, 286 bệnh nhân) \cite{S11}.
+\end{itemize}
+
+\textbf{Mô hình kinh doanh.} SaaS thuê bao tháng: gói Cơ bản \NPriceBasic{} nghìn đồng và gói Nâng cao \NPriceAdv{} nghìn đồng mỗi phòng khám. Giá trị ước tính cho phòng khám khoảng \NValueBase{} triệu đồng/tháng, tức giá gói Nâng cao bằng \NPriceShare\% giá trị tạo ra. LTV/CAC \NLtvCac{} lần, hoàn vốn CAC sau \NPayback{} tháng (giả định).
+
+\textbf{Thị trường và tài chính.} SAM \NSamClinics{} phòng khám nhỏ (\NSamValue{} tỷ đồng/năm); mục tiêu năm 3 (SOM) \NSomClinics{} phòng khám, doanh thu \NRevBaseThree{} triệu đồng, hòa vốn dòng tiền hoạt động ở tháng \NBreakevenBase{} trong kịch bản cơ sở.
+
+\textbf{Đề nghị gọi vốn.} \NAsk{} tỷ đồng vốn pre-seed cho \NAskRunway{} tháng để chạy pilot với 2–3 phòng khám, hoàn thiện sản phẩm giai đoạn 1 và chuẩn bị hồ sơ pháp lý cho tính năng tham khảo lâm sàng (giai đoạn 2).
+
+\textbf{Minh bạch dữ liệu.} Dữ liệu môi trường (Open-Meteo), giá dịch vụ, giá thuốc và ảnh nội soi là dữ liệu công khai có nguồn. Lượt khám, đơn thuốc và tồn kho là dữ liệu \textbf{mô phỏng}, được gắn nhãn \SIM{} trong toàn báo cáo, và sẽ được thay bằng dữ liệu pilot theo các Test Card ở Chương~\ref{ch:tangtruong}.
+\end{document}

@@ -1,0 +1,19 @@
+{
+  "source": "Open-Meteo Historical Weather API (ERA5) + Air Quality API (CAMS)",
+  "urls": [
+    "https://archive-api.open-meteo.com/v1/archive",
+    "https://air-quality-api.open-meteo.com/v1/air-quality"
+  ],
+  "location": {
+    "name": "Hà Nội (trung tâm)",
+    "latitude": 21.0285,
+    "longitude": 105.8542,
+    "timezone": "Asia/Ho_Chi_Minh"
+  },
+  "start": "2023-01-01",
+  "end": "2026-12-20",
+  "downloaded_at": "2026-12-21T23:08:41",
+  "rows_daily": 1450,
+  "pm25_days_missing": 0,
+  "note": "PM2.5 là dữ liệu mô hình CAMS (~40 km), không phải số đo trạm."
+}

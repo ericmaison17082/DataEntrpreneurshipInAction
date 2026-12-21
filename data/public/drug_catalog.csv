@@ -1,0 +1,31 @@
+drug_id,active_ingredient,brand_example,group_vi,group_en,dosage_form,strength,pack,ref_price_vnd,price_per,price_source_url,price_status,ent_use,rx_only
+D01,Amoxicillin + Acid clavulanic,Augmentin 625 (GSK),Kháng sinh,Antibiotic,Viên nén,500mg/125mg,Hộp 2 vỉ x 7 viên,181000,hộp,https://nhathuoclongchau.com.vn/thuoc/acigmentin-625mg-1389.html,đã xác minh (dao động 165.200-181.000),"Viêm xoang, viêm tai giữa, viêm amidan",có
+D02,Amoxicillin + Acid clavulanic,Klamentin 625 (DHG),Kháng sinh,Antibiotic,Viên nén,500mg/125mg,Hộp 3 vỉ x 4 viên,66300,hộp,https://nhathuoclongchau.com.vn/thuoc/klamentin-625mg-3333.html,đã xác minh,"Viêm xoang, viêm tai giữa",có
+D03,Amoxicillin + Acid clavulanic,Augmentin 500/62.5 (GSK),Kháng sinh,Antibiotic,Bột gói (trẻ em),500mg/62.5mg,Hộp 12 gói,227000,hộp,https://nhathuoclongchau.com.vn/thuoc/augmentin-500mg-4633.html,đã xác minh,"Viêm tai giữa trẻ em",có
+D04,Amoxicillin + Acid clavulanic,Augmentin ES (GSK),Kháng sinh,Antibiotic,Bột pha hỗn dịch,600mg/42.9mg/5ml,Chai 100ml,440000,chai,https://nhathuoclongchau.com.vn/thuoc/augmentin-es-gsk-100-ml.html,đã xác minh,"Viêm tai giữa cấp trẻ em",có
+D05,Cefuroxime,Zinnat 500,Kháng sinh,Antibiotic,Viên nén,500mg,,,,,cần tra cứu,"Viêm xoang, viêm họng",có
+D06,Cefixime,,Kháng sinh,Antibiotic,Viên/gói,200mg,,,,,cần tra cứu,"Viêm tai giữa, viêm họng",có
+D07,Cefpodoxime,,Kháng sinh,Antibiotic,Viên/gói,100-200mg,,,,,cần tra cứu,"Viêm xoang, viêm tai giữa",có
+D08,Clarithromycin,,Kháng sinh,Antibiotic,Viên nén,500mg,,,,,cần tra cứu,"Dị ứng penicillin",có
+D09,Azithromycin,,Kháng sinh,Antibiotic,Viên/gói,250-500mg,,,,,cần tra cứu,"Dị ứng penicillin",có
+D10,Fluticasone furoate,Avamys (GSK),Corticoid xịt mũi,Nasal corticosteroid,Hỗn dịch xịt mũi,27.5mcg/liều,Chai 120 liều,245000,chai,https://nhathuoclongchau.com.vn/thuoc/thuoc-xit-mui-avamys-275mcg-tri-viem-mui-di-ung-4617.html,đã xác minh,"Viêm mũi dị ứng, viêm xoang",có
+D11,Fluticasone furoate,Avamys (GSK),Corticoid xịt mũi,Nasal corticosteroid,Hỗn dịch xịt mũi,27.5mcg/liều,Chai 60 liều,186000,chai,https://nhathuoclongchau.com.vn/thuoc/avamys-spray-275mcg-60-doses-4616.html,đã xác minh,"Viêm mũi dị ứng",có
+D12,Mometasone furoate,Nasonex,Corticoid xịt mũi,Nasal corticosteroid,Hỗn dịch xịt mũi,50mcg/liều,,,,,cần tra cứu,"Viêm mũi dị ứng, polyp mũi",có
+D13,Budesonide,Rhinocort,Corticoid xịt mũi,Nasal corticosteroid,Xịt mũi,64mcg/liều,,,,,cần tra cứu,"Viêm mũi dị ứng",có
+D14,Desloratadine,Aerius 5mg (Organon),Kháng histamin,Antihistamine,Viên nén,5mg,Hộp 1 vỉ x 10 viên,100000,hộp,https://nhathuoclongchau.com.vn/thuoc/aerius-5-mg-organon-1-x10.html,đã xác minh,"Viêm mũi dị ứng",có
+D15,Desloratadine,Aerius siro (Organon),Kháng histamin,Antihistamine,Siro,0.5mg/ml,Chai 60ml,96000,chai,https://nhathuoclongchau.com.vn/thuoc/aerius-organon-60-ml.html,đã xác minh,"Viêm mũi dị ứng trẻ em",có
+D16,Desloratadine,Deslora 5mg (Pymepharco),Kháng histamin,Antihistamine,Viên nén,5mg,Hộp 3 vỉ x 10 viên,1280,viên,https://nhathuoclongchau.com.vn/thuoc/deslora-5mg-4037.html,đã xác minh,"Viêm mũi dị ứng (generic)",có
+D17,Fexofenadine,Telfor 30mg (DHG),Kháng histamin,Antihistamine,Viên phân tán,30mg,Hộp 2 vỉ x 10 viên,34000,hộp,https://nhathuoclongchau.com.vn/thuoc/thuoc-di-ung/thuoc-chong-di-ung,đã xác minh,"Viêm mũi dị ứng trẻ em",có
+D18,Levocetirizine / Cetirizine,,Kháng histamin,Antihistamine,Viên nén,5-10mg,,,,,cần tra cứu,"Viêm mũi dị ứng",không
+D19,Xylometazoline,Otrivin,Co mạch mũi,Nasal decongestant,Dung dịch xịt/nhỏ mũi,0.05-0.1%,,,,,cần tra cứu,"Nghẹt mũi (tối đa 5-7 ngày)",không
+D20,Natri clorid 0.9% / nước biển sâu,Xisat,Rửa mũi,Saline irrigation,Dung dịch xịt mũi,0.9%,,,,,cần tra cứu,"Vệ sinh mũi",không
+D21,Thảo dược (Tân di; Bạch chỉ...),Thông Xoang Nam Dược,Đông dược xịt mũi,Herbal nasal spray,Dung dịch xịt,,Chai 15ml,50000,chai,https://nhathuoclongchau.com.vn/thuoc/thong-xoan-tan-nam-duoc-15ml-chai-16832.html,đã xác minh,"Nghẹt mũi, viêm xoang",không
+D22,Acetylcysteine,Acemuc,Long đờm,Mucolytic,Gói/viên,200mg,,,,,cần tra cứu,"Viêm mũi xoang có dịch đặc",không
+D23,Carbocisteine,,Long đờm,Mucolytic,Viên/siro,375mg,,,,,cần tra cứu,"Viêm tai giữa ứ dịch",không
+D24,Alpha chymotrypsin,,Kháng viêm men,Anti-inflammatory enzyme,Viên nén,4200 IU,,,,,cần tra cứu,"Phù nề sau thủ thuật",có
+D25,Paracetamol,Efferalgan / Panadol,Giảm đau hạ sốt,Analgesic,Viên/gói/đạn,250-500mg,,,,,cần tra cứu,"Đau họng, sốt",không
+D26,Ibuprofen,,Giảm đau kháng viêm,NSAID,Viên/siro,200-400mg,,,,,cần tra cứu,"Đau tai, đau họng",không
+D27,Methylprednisolone,Medrol 16mg,Corticoid uống,Oral corticosteroid,Viên nén,4-16mg,,,,,cần tra cứu,"Phù nề nặng, polyp mũi đợt cấp",có
+D28,Ofloxacin,,Kháng sinh nhỏ tai,Otic antibiotic,Dung dịch nhỏ tai,0.3%,,,,,cần tra cứu,"Viêm tai ngoài, viêm tai giữa mạn chảy mủ",có
+D29,Esomeprazole,Nexium,Ức chế bơm proton,PPI,Viên nén,20-40mg,,,,,cần tra cứu,"Trào ngược họng thanh quản",có
+D30,Montelukast,Singulair,Kháng leukotriene,Leukotriene antagonist,Viên nén/cốm,4-10mg,,,,,cần tra cứu,"Viêm mũi dị ứng kèm hen",có

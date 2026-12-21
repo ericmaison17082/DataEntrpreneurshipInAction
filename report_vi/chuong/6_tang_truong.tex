@@ -1,0 +1,138 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Hành trình khách hàng sáu giai đoạn}
+
+Bảng~\ref{tab:journey} mô tả hành trình của bác sĩ chủ phòng khám từ lúc biết tới \SF{} đến lúc giới thiệu cho đồng nghiệp, cùng các điểm ma sát (friction) và cách xử lý.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Bản đồ hành trình khách hàng của bác sĩ chủ phòng khám}\label{tab:journey}
+\begin{tabularx}{\textwidth}{@{}L{1.9cm}YYY@{}}
+\toprule
+\textbf{Giai đoạn} & \textbf{Hành động, điểm chạm} & \textbf{Ma sát} & \textbf{Cách giảm ma sát}\\\midrule
+1. Nhận biết & Nghe đồng nghiệp kể, nhóm bác sĩ TMH, đại lý máy nội soi, tin về kê đơn điện tử & Không tin phần mềm “hiểu” TMH & Video 60 giây quay tại phòng khám pilot; số liệu thời gian tiết kiệm\\
+2. Cân nhắc & Xem demo trên chính ảnh của mình; hỏi giá, bảo mật & Lo lộ dữ liệu, sợ phải đổi máy & Demo tại chỗ với capture card; cam kết dữ liệu ở mã giả danh, phòng khám giữ khóa\\
+3. Dùng thử & Đăng ký gói Cơ bản miễn phí 30 ngày, cài đặt 30 phút & Nhập danh mục thuốc, phác đồ mất thời gian & Mẫu phác đồ TMH dựng sẵn; nhập kho từ hóa đơn bằng OCR\\
+4. Kích hoạt & Duyệt phiếu nội soi đầu tiên bằng 1 chạm (\emph{aha moment}) & Bản nháp chưa đúng ý, phải sửa nhiều & Thư viện cụm từ học theo lựa chọn của chính bác sĩ\\
+5. Sử dụng thường xuyên, giữ chân & Duyệt phiếu mỗi ngày, kê đơn trừ kho, xem gợi ý nhập thuốc Chủ nhật & Quên dùng khi đông bệnh nhân & Báo cáo tuần “bạn đã tiết kiệm X giờ”; nhắc qua Zalo\\
+6. Giới thiệu & Giới thiệu đồng nghiệp, chia sẻ ảnh trước–sau cho phụ huynh & Không có động lực & Tặng 1 tháng cho cả hai bên; ảnh trước–sau mang thương hiệu phòng khám\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Tăng trưởng dẫn dắt bởi sản phẩm (PLG)}
+
+\textbf{Kích hoạt và thời gian tới giá trị.} Sự kiện kích hoạt được định nghĩa là \emph{phòng khám có ít nhất 10 phiếu nội soi được bác sĩ duyệt trong 7 ngày đầu}. Mục tiêu thời gian tới giá trị (time to value) là dưới 1 ngày: bác sĩ cài đặt buổi sáng và duyệt phiếu đầu tiên ngay ca tối. Vì vậy phân hệ nội soi là “cửa vào” (gói Cơ bản), còn tủ thuốc và dự báo là phần nâng cấp khi đã có thói quen.
+
+\textbf{Vòng tăng trưởng (growth loop).} Mỗi lần bác sĩ duyệt phiếu, phụ huynh nhận ảnh trước–sau qua Zalo OA mang tên phòng khám → phụ huynh quay lại tái khám và chia sẻ trong nhóm phụ huynh → phòng khám có thêm bệnh nhân và thấy rõ giá trị → bác sĩ giới thiệu \SF{} cho đồng nghiệp. Vòng lặp vừa tăng giữ chân của phòng khám, vừa tạo kênh có khách hàng gần như không tốn chi phí.
+
+\section{Cây chỉ số, OMTM và chỉ số bảo vệ}
+
+\textbf{One Metric That Matters (OMTM)} \cite{croll2013lean} ở giai đoạn pilot là \textbf{số phiếu nội soi được bác sĩ duyệt mỗi tuần trên mỗi phòng khám đang hoạt động}. Chỉ số này đo trực tiếp việc sản phẩm được dùng trong công việc thật, dẫn tới thời gian tiết kiệm, và là điều kiện để giữ chân. Hình~\ref{fig:metrictree} phân rã từ chỉ số Bắc Đẩu (North Star) xuống các chỉ số đầu vào mà đội có thể tác động.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize, level distance=2.0cm,
+  every node/.style={draw=sfdark, rounded corners=2pt, fill=sfcream, align=center, text width=2.5cm, minimum height=0.8cm},
+  level 1/.style={sibling distance=6.0cm}, level 2/.style={sibling distance=2.95cm},
+  edge from parent/.style={draw=sfdark, -{Stealth[length=1.6mm]}}]
+\node[fill=sfblue!40, text width=4.6cm] {\textbf{North Star:} giờ bác sĩ tiết kiệm/tháng trên toàn bộ khách hàng}
+  child {node {Số phòng khám hoạt động}
+     child {node {Phòng khám mới (dùng thử → trả phí)}}
+     child {node {Tỷ lệ giữ chân theo cohort}}}
+  child {node[fill=sfblue!20] {\textbf{OMTM:} phiếu duyệt/tuần/phòng khám}
+     child {node {Số ca nội soi/ngày}}
+     child {node {\% ca dùng phiếu nháp}}}
+  child {node {Phút tiết kiệm/phiếu}
+     child {node {\% bản nháp duyệt không sửa}}
+     child {node {Tỷ lệ ảnh mờ bị lọc đúng}}};
+\end{tikzpicture}}
+\caption{Cây chỉ số của \SF}\label{fig:metrictree}
+\end{figure}
+
+\textbf{Chỉ số bảo vệ (guardrail)} – không được xấu đi khi tối ưu OMTM: (1) tỷ lệ bác sĩ sửa nội dung bản nháp (nếu giảm quá mạnh có thể là duyệt “cho xong”, nguy cơ sai sót); (2) số sự cố bảo mật, truy cập trái phép bằng 0; (3) tỷ lệ đáp ứng đơn thuốc không thấp hơn trước khi dùng; (4) thời gian chờ của bệnh nhân không tăng.
+
+\textbf{Chỉ số hành động được và chỉ số phù phiếm.} Bảng~\ref{tab:vanity} phân biệt các chỉ số nhóm sẽ báo cáo với các chỉ số dễ gây ảo tưởng.
+
+\begin{table}[H]
+\centering\small
+\caption{Chỉ số hành động được (actionable) và chỉ số phù phiếm (vanity)}\label{tab:vanity}
+\begin{tabularx}{\textwidth}{@{}YY@{}}
+\toprule
+\textbf{Chỉ số phù phiếm – không dùng để ra quyết định} & \textbf{Chỉ số hành động được – dùng để ra quyết định}\\\midrule
+Tổng số lượt tải app, lượt đăng ký dùng thử & Tỷ lệ phòng khám kích hoạt trong 7 ngày đầu\\
+Tổng số ảnh đã tải lên & Phiếu được duyệt/tuần/phòng khám (OMTM)\\
+Số người theo dõi fanpage, Zalo OA & Tỷ lệ bệnh nhân tái khám đúng hẹn sau tin nhắc\\
+“Độ chính xác AI” trên tập dữ liệu chia ngẫu nhiên & Độ chính xác trên tập chia theo bệnh nhân, \% bản nháp duyệt không sửa\\
+Tổng giá trị thuốc đã quản lý & Giá trị thuốc hủy/năm và số ngày thiếu thuốc so với trước\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Thiết kế thí nghiệm A/B}
+
+Với vài chục phòng khám trong năm đầu, A/B test \emph{ở cấp phòng khám} không đủ cỡ mẫu. Nhóm chọn thí nghiệm ở \textbf{cấp bệnh nhân}, nơi có hàng trăm lượt tái khám mỗi tháng:
+\begin{itemize}
+\item \textbf{Giả thuyết:} tin nhắc tái khám qua Zalo OA kèm ảnh nội soi trước–sau làm tăng tỷ lệ bệnh nhân quay lại đúng hẹn so với tin nhắn chữ thông thường.
+\item \textbf{Chỉ số chính:} tỷ lệ tái khám đúng hẹn (±2 ngày). Kỳ vọng tăng từ \NAbBase\% lên \NAbTarget\% \gd.
+\item \textbf{Cỡ mẫu:} kiểm định hai tỷ lệ, hai phía, $\alpha=0{,}05$, độ mạnh 80\%:
+\[n=\frac{\left(z_{1-\alpha/2}\sqrt{2\bar p(1-\bar p)}+z_{1-\beta}\sqrt{p_1(1-p_1)+p_2(1-p_2)}\right)^2}{(p_2-p_1)^2}\]
+cho $n=$ \NAbN{} bệnh nhân mỗi nhóm (\NAbNTotal{} tổng). Với khoảng 8–10 lịch hẹn tái khám/ngày ở một phòng khám 2 ghế (tỷ lệ tái khám mô phỏng 25\%), 2 phòng khám pilot cần khoảng 7 tuần, 3 phòng khám khoảng 5 tuần để đủ cỡ mẫu.
+\item \textbf{Phân nhóm:} ngẫu nhiên theo mã bệnh nhân giả danh; mỗi bệnh nhân chỉ ở một nhóm suốt thí nghiệm.
+\item \textbf{Chỉ số bảo vệ:} tỷ lệ bệnh nhân chặn Zalo OA, phản hồi tiêu cực, khiếu nại về quyền riêng tư. Bệnh nhân phải đồng ý nhận ảnh qua Zalo trước (Luật 91/2025/QH15).
+\end{itemize}
+
+\section{Test Card kiểm chứng giả định}
+
+Test Card (Chương 2 của học phần) buộc nhóm viết rõ giả định, cách thử, chỉ số và ngưỡng ra quyết định \emph{trước} khi thử.
+
+\begin{table}[H]
+\centering\small
+\caption{Test Card 1 – Concierge: thời gian làm phiếu}\label{tab:testcard1}
+\begin{tabularx}{\textwidth}{@{}L{3.1cm}Y@{}}
+\toprule
+\textbf{Giả thuyết} & Bác sĩ phòng khám nhỏ mất ≥3 phút hành chính/ca nội soi và sẽ trả tiền để giảm ít nhất một nửa.\\
+\textbf{Cách thử (Concierge)} & Trong 2 tuần, thành viên nhóm ngồi tại 2 phòng khám, \emph{làm thủ công} việc chọn ảnh rõ và soạn bản nháp mô tả theo thư viện cụm từ, bác sĩ chỉ duyệt. Bấm giờ trước/sau trên 100 ca.\\
+\textbf{Chỉ số} & Phút hành chính/ca trước và sau; \% bản nháp duyệt không sửa; mức sẵn lòng trả (hỏi theo mốc giá).\\
+\textbf{Ngưỡng thành công} & Giảm ≥2 phút/ca, ≥60\% bản nháp chỉ sửa nhẹ, ít nhất 1/2 bác sĩ đồng ý trả ≥\NPriceBasic{} nghìn đồng/tháng.\\
+\textbf{Nếu thất bại} & Thu hẹp sang “lọc ảnh + so sánh tái khám”, hoặc chuyển trọng tâm sang tủ thuốc.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Test Card 2 – Wizard of Oz: gợi ý nhập thuốc theo dự báo}\label{tab:testcard2}
+\begin{tabularx}{\textwidth}{@{}L{3.1cm}Y@{}}
+\toprule
+\textbf{Giả thuyết} & Phòng khám để thuốc hết hạn hoặc thiếu thuốc đủ thường xuyên để quan tâm tới gợi ý nhập hàng; gợi ý theo dự báo giảm vốn tồn kho mà không tăng thiếu thuốc.\\
+\textbf{Cách thử (Wizard of Oz)} & Phòng khám nhận “báo cáo gợi ý nhập thuốc” qua Zalo mỗi tối Chủ nhật trông như do hệ thống tạo; thực tế nhóm tính bằng bảng tính từ sổ xuất nhập do phòng khám chụp gửi. Chạy 8 tuần; đồng thời thu 6–12 tháng hóa đơn cũ.\\
+\textbf{Chỉ số} & Giá trị thuốc hủy/năm (dữ liệu cũ); \% gợi ý được làm theo; số lần thiếu thuốc; tồn kho bình quân.\\
+\textbf{Ngưỡng thành công} & Giá trị thuốc hủy/năm hoặc vốn tồn kho giảm được lớn hơn giá gói Nâng cao năm (\NPriceAdv{} nghìn × 12); ≥50\% gợi ý được làm theo.\\
+\textbf{Nếu thất bại} & Bỏ dự báo khỏi gói trả phí, giữ FEFO và cảnh báo cận hạn như tính năng cơ bản.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Kế hoạch ra thị trường}
+
+Rút kinh nghiệm từ các dự án đi trước, nhóm triển khai theo giai đoạn, mỗi giai đoạn có tiêu chí nghiệm thu rõ ràng (Bảng~\ref{tab:gtm}).
+
+\begin{table}[H]
+\centering\small
+\caption{Lộ trình ra thị trường}\label{tab:gtm}
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}L{2.2cm}YY@{}}
+\toprule
+\textbf{Giai đoạn} & \textbf{Thời gian} & \textbf{Hoạt động} & \textbf{Tiêu chí nghiệm thu}\\\midrule
+0. Khám phá & Tháng 1–2 & Phỏng vấn 10–15 bác sĩ TMH (Phụ lục~\ref{ch:phongvan}); 2 Test Card & Đạt ngưỡng Test Card 1\\
+1. Pilot & Tháng 3–6 & 2–3 phòng khám dùng miễn phí; A/B tin nhắc tái khám & ≥70\% phòng khám kích hoạt; OMTM ≥100 phiếu/tuần/phòng khám\\
+2. Ra mắt Hà Nội & Tháng 7–12 & Bán trực tiếp, hợp tác đại lý máy nội soi, chương trình giới thiệu & \NClinicsBaseOne{} phòng khám trả phí cuối năm 1\\
+3. Mở rộng & Năm 2–3 & TP.HCM; tính năng giai đoạn 2 sau khi công bố TTBYT & \NClinicsBaseTwo{} và \NClinicsBaseThree{} phòng khám cuối năm 2, 3\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Kênh.} (1) Bán trực tiếp: demo tại phòng khám buổi tối, lúc bác sĩ có mặt; (2) đại lý phân phối máy nội soi: hoa hồng cho mỗi phòng khám giới thiệu, vì họ đã có quan hệ và hiểu cấu hình máy; (3) cộng đồng bác sĩ TMH và giới thiệu từ khách hàng hiện có.
+\end{document}

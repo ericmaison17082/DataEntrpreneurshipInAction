@@ -1,0 +1,94 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Tổng quan giải pháp}
+
+\SF{} được định vị là \textbf{nền tảng hỗ trợ vận hành lâm sàng và quản lý tủ thuốc} (Clinical Ops Copilot \& Smart Inventory). Sản phẩm gồm ba phân hệ khép kín quanh một lượt khám: \emph{nội soi và phiếu một chạm}, \emph{kê đơn gắn tủ thuốc FEFO}, và \emph{dự báo cao điểm theo môi trường}. Hình~\ref{fig:kientruc} mô tả luồng dữ liệu.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=0.45cm and 0.5cm,
+  box/.style={draw=sfdark, rounded corners=2pt, fill=sfcream, align=center, minimum height=0.9cm, text width=2.7cm},
+  ai/.style={box, fill=sfblue!35},
+  doc/.style={box, fill=white, draw=sfbluedark, very thick},
+  arr/.style={-{Stealth[length=2mm]}, sfdark}]
+\node[box] (scope) {Máy nội soi\\(mọi hãng)};
+\node[box, below=of scope] (in) {Watch Folder /\\Capture card UVC /\\Tải tay};
+\node[ai, right=of in] (blur) {Lọc ảnh mờ,\\nhận vùng khám};
+\node[ai, right=of blur] (draft) {Bản nháp mô tả\\(thư viện thuật ngữ)};
+\node[doc, above=of draft] (doctor) {\textbf{Bác sĩ duyệt}\\phiếu \& đơn thuốc};
+\node[box, right=of draft] (ehr) {Hồ sơ ảnh\\theo mã giả danh};
+\node[box, below=of ehr] (zalo) {Nhắc tái khám,\\ảnh trước–sau (Zalo OA)};
+\node[box, below=of draft] (rx) {Kê đơn theo\\phác đồ mẫu};
+\node[ai, below=of blur] (fefo) {Xuất kho FEFO,\\trùng hoạt chất, cận hạn};
+\node[box, below=of in] (env) {PM2.5, thời tiết\\(Open-Meteo)};
+\node[ai, below=of fefo] (fc) {Dự báo 7 ngày:\\lượt khám, thuốc};
+\node[box, right=of fc] (order) {Gợi ý định mức\\nhập thuốc};
+\draw[arr] (scope) -- (in); \draw[arr] (in) -- (blur); \draw[arr] (blur) -- (draft);
+\draw[arr] (draft) -- (doctor); \draw[arr] (doctor) -| (ehr); \draw[arr] (ehr) -- (zalo);
+\draw[arr] (doctor) -- ++(-2.2,0) |- (rx); \draw[arr] (rx) -- (fefo);
+\draw[arr] (env) |- (fc); \draw[arr] (fefo) -- (fc); \draw[arr] (fc) -- (order);
+\end{tikzpicture}
+\caption{Luồng dữ liệu của \SF; khối xanh là thành phần dùng mô hình dữ liệu/AI, mọi đầu ra đi qua bác sĩ}\label{fig:kientruc}
+\end{figure}
+
+\section{Phân hệ 1 – Kết nối nội soi không phụ thuộc hãng và phiếu một chạm}
+
+\textbf{Kết nối phần cứng.} Phòng khám nhỏ dùng máy nội soi của nhiều hãng với phần mềm chụp ảnh riêng. \SF{} không thay phần mềm đó mà lấy ảnh theo ba cách: (1) \emph{Watch Folder} – theo dõi thư mục mà phần mềm của máy lưu ảnh và tự nhận ảnh mới; (2) \emph{capture card HDMI/AV chuẩn UVC} – bắt luồng video từ cổng ra màn hình của máy nội soi, máy tính nhận như một webcam; (3) \emph{tải ảnh thủ công} khi hai cách trên chưa dùng được. Cách (2) cần một thiết bị giá thấp, được tính vào phí cài đặt.
+
+\textbf{Lọc khung hình mờ.} Trẻ nhỏ cựa quậy làm ảnh mờ; bác sĩ thường phải xem lại từng khung. Hệ thống chấm điểm độ nét từng ảnh (phương sai của toán tử Laplace trên ảnh xám) và đề nghị bỏ ảnh dưới ngưỡng. Đây là kỹ thuật xử lý ảnh, không phải chẩn đoán.
+
+\textbf{Bản nháp mô tả và duyệt một chạm.} Hệ thống nhận vùng khám (tai trái/phải, mũi trái/phải, họng, thanh quản) và gợi ý các cụm từ mô tả theo thuật ngữ TMH, xếp theo mức độ phổ biến trong 566 phiếu thật của bộ ENTRep \cite{S11}. Bác sĩ tick chọn, sửa tự do rồi bấm duyệt; chỉ phiếu đã duyệt mới được lưu và in.
+
+\textbf{So sánh tái khám.} Ảnh được lưu theo mã bệnh nhân giả danh, cùng vùng khám, nên bác sĩ và phụ huynh xem được tình trạng trước và sau đợt điều trị ngay trên màn hình hoặc qua Zalo.
+
+\section{Phân hệ 2 – Kê đơn gắn tủ thuốc thông minh}
+
+Bác sĩ chọn phác đồ mẫu của chính phòng khám (ví dụ viêm mũi xoang cấp ở người lớn), sửa số lượng rồi xác nhận. Hệ thống:
+\begin{itemize}
+\item \textbf{xuất kho theo FEFO} (First Expired, First Out): lấy lô có hạn dùng gần nhất trước, bỏ qua lô đã hết hạn;
+\item \textbf{cảnh báo trùng hoạt chất} – ví dụ kê đồng thời Klamentin và Augmentin (cùng amoxicillin + acid clavulanic);
+\item \textbf{cảnh báo cận hạn} ở hai mức 60 và 90 ngày, và cảnh báo thiếu thuốc trước khi xác nhận đơn;
+\item \textbf{nhập kho nhanh} từ hóa đơn nhà phân phối bằng nhận dạng ký tự (OCR), tự khớp tên thuốc với danh mục tủ.
+\end{itemize}
+
+\section{Phân hệ 3 – Dự báo cao điểm và nhu cầu thuốc}
+
+Mỗi tối Chủ nhật, hệ thống dự báo số lượt khám từng ngày của tuần tới và nhu cầu từng mã thuốc, rồi gợi ý lượng cần nhập bằng công thức \emph{dự báo 10 ngày + tồn an toàn – tồn khả dụng}. Tồn khả dụng không tính các lô sẽ hết hạn trong chu kỳ. Chủ phòng khám chọn mức an toàn (hệ số $z$) để cân bằng giữa vốn nằm trong tủ và nguy cơ thiếu thuốc. Mô hình dùng lịch (thứ trong tuần, tháng, Tết), lượt khám gần đây, và dữ liệu PM2.5, nhiệt độ từ Open-Meteo \cite{S19}. Kết quả thực nghiệm ở Chương~\ref{ch:thucnghiem}.
+
+\section{Nguyên tắc Human-in-the-loop và chiến lược pháp lý hai giai đoạn}
+
+Theo Nghị định 98/2021/NĐ-CP (sửa đổi bởi Nghị định 07/2023/NĐ-CP), phần mềm đáp ứng định nghĩa trang thiết bị y tế (TTBYT) được quản lý như TTBYT, phân loại A–D theo rủi ro; loại A, B thực hiện công bố tiêu chuẩn áp dụng \cite{S09,S10}. Nhóm chọn lộ trình hai giai đoạn để ra thị trường nhanh mà vẫn tuân thủ (Bảng~\ref{tab:phaply}).
+
+\begin{table}[H]
+\centering\small
+\caption{Chiến lược sản phẩm và pháp lý hai giai đoạn}\label{tab:phaply}
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}YY@{}}
+\toprule
+ & \textbf{Giai đoạn 1 – ra thị trường} & \textbf{Giai đoạn 2 – mở rộng}\\\midrule
+Tính năng & Lọc ảnh mờ, nhận vùng khám, thư viện thuật ngữ, so sánh tái khám, tủ thuốc FEFO, dự báo, nhắc tái khám & Khoanh vùng bất thường bằng bản đồ nhiệt Grad-CAM \cite{selvaraju2017gradcam}, gợi ý tình trạng tham khảo\\
+Định vị & Phần mềm quản lý vận hành, không đưa thông tin hỗ trợ chẩn đoán & Phần mềm hỗ trợ tham khảo lâm sàng – có thể là TTBYT\\
+Thủ tục & Không cần giấy phép TTBYT (cần chuyên gia pháp lý xác nhận) & Phân loại rủi ro; nếu loại A/B: công bố tiêu chuẩn áp dụng, đánh giá lâm sàng\\
+Ngân sách & Có trong chi phí vận hành & 150 triệu đồng năm 2 \gd{} (Chương~\ref{ch:taichinh})\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Trong mọi giao diện và tài liệu, đầu ra của mô hình được gọi là “bản nháp” hoặc “gợi ý tham khảo”; bác sĩ phải bấm duyệt trước khi bất kỳ nội dung nào trở thành một phần hồ sơ bệnh nhân.
+
+\section{Kiến trúc tách dữ liệu cá nhân}
+
+Dữ liệu sức khỏe là dữ liệu cá nhân nhạy cảm theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (hiệu lực 01/01/2026) và Nghị định 356/2025/NĐ-CP \cite{S07,S08}. Kiến trúc của \SF{} tách thông tin định danh (họ tên, số điện thoại) khỏi ảnh nội soi: ảnh chỉ gắn với mã giả danh; bảng định danh được mã hóa và chỉ phòng khám giữ khóa; mô hình AI chỉ nhận ảnh đã xóa siêu dữ liệu (EXIF, tên tệp có mã bệnh nhân). Ngay trong web demo, tên tệp gốc của bộ ENTRep chứa mã bệnh nhân nên được thay bằng mã giả danh trước khi hiển thị. Chi tiết theo khung đạo đức dữ liệu 5C ở Chương~\ref{ch:doingu}.
+
+\section{Prototype và web demo}
+
+Nhóm đã xây dựng web demo bằng Streamlit với bốn thẻ tương ứng ba phân hệ và một bảng điều khiển phòng khám (Hình~\ref{fig:demo}). Demo chạy trên ảnh thật của bộ ENTRep và dữ liệu vận hành mô phỏng.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{\textwidth}\centering\includegraphics[width=0.92\textwidth]{demo_tab1.png}\caption{Nội soi: lọc ảnh mờ (ảnh bị làm mờ giả lập được gắn “đề nghị bỏ”)}\end{subfigure}\\[0.3cm]
+\begin{subfigure}{0.49\textwidth}\centering\includegraphics[width=\textwidth]{demo_tab2.png}\caption{Kê đơn FEFO và cảnh báo cận hạn}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\centering\includegraphics[width=\textwidth]{demo_tab3.png}\caption{Dự báo tuần tới và gợi ý nhập thuốc}\end{subfigure}
+\caption{Giao diện web demo của \SF{} (dữ liệu vận hành mô phỏng)}\label{fig:demo}
+\end{figure}
+\end{document}

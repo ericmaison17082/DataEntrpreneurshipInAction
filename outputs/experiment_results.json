@@ -1,0 +1,1308 @@
+{
+  "simulation": {
+    "clinic": {
+      "days": 1450,
+      "open_days": 1422,
+      "visits_total": 49658,
+      "visits_per_open_day_mean": 34.92,
+      "visits_per_open_day_p95": 60.0,
+      "corr_visits_pm25_lag13": 0.2,
+      "prescription_lines": 99306,
+      "skus": 10,
+      "skus_price_assumed": 5,
+      "child_share_realized": 0.401,
+      "_meta": {
+        "simulated": true,
+        "n": 49658,
+        "split": "none",
+        "note": "Mô phỏng 1 phòng khám 2 ghế; môi trường là dữ liệu thật Open-Meteo",
+        "updated_at": "2026-12-21T16:18:41"
+      }
+    }
+  },
+  "forecast": {
+    "visits": {
+      "horizon_days": 7,
+      "test_origins": 52,
+      "refit_every_weeks": 4,
+      "by_model": {
+        "seasonal_naive": {
+          "mae": 13.717,
+          "mape_pct": 45.52,
+          "wape_pct": 38.49,
+          "bias_pct": 0.04
+        },
+        "ridge_calendar": {
+          "mae": 10.096,
+          "mape_pct": 32.87,
+          "wape_pct": 28.33,
+          "bias_pct": -7.18
+        },
+        "ridge_env_obs": {
+          "mae": 10.152,
+          "mape_pct": 32.92,
+          "wape_pct": 28.48,
+          "bias_pct": -7.21
+        },
+        "ridge_env_oracle": {
+          "mae": 9.827,
+          "mape_pct": 32.01,
+          "wape_pct": 27.57,
+          "bias_pct": -7.12
+        },
+        "lgbm_calendar": {
+          "mae": 10.41,
+          "mape_pct": 35.59,
+          "wape_pct": 29.21,
+          "bias_pct": -2.39
+        },
+        "lgbm_env_obs": {
+          "mae": 10.3,
+          "mape_pct": 35.15,
+          "wape_pct": 28.9,
+          "bias_pct": -2.13
+        },
+        "lgbm_env_oracle": {
+          "mae": 9.795,
+          "mape_pct": 33.76,
+          "wape_pct": 27.48,
+          "bias_pct": -2.01
+        },
+        "true_mu": {
+          "mae": 9.629,
+          "mape_pct": 33.36,
+          "wape_pct": 27.02,
+          "bias_pct": -1.47
+        }
+      },
+      "mae_by_horizon": {
+        "seasonal_naive": [
+          14.216,
+          11.98,
+          13.471,
+          11.373,
+          11.51,
+          16.863,
+          16.608
+        ],
+        "ridge_calendar": [
+          9.434,
+          8.433,
+          9.71,
+          8.793,
+          8.97,
+          11.706,
+          13.624
+        ],
+        "ridge_env_obs": [
+          9.392,
+          8.55,
+          9.245,
+          8.824,
+          8.737,
+          12.366,
+          13.947
+        ],
+        "ridge_env_oracle": [
+          9.11,
+          8.429,
+          9.068,
+          8.374,
+          8.745,
+          11.654,
+          13.407
+        ],
+        "lgbm_calendar": [
+          9.442,
+          9.115,
+          10.417,
+          9.306,
+          9.286,
+          12.116,
+          13.185
+        ],
+        "lgbm_env_obs": [
+          9.349,
+          8.558,
+          9.754,
+          9.367,
+          9.156,
+          12.397,
+          13.519
+        ],
+        "lgbm_env_oracle": [
+          9.604,
+          8.366,
+          9.192,
+          8.659,
+          9.03,
+          10.968,
+          12.747
+        ],
+        "true_mu": [
+          8.856,
+          8.142,
+          8.96,
+          8.416,
+          9.09,
+          11.467,
+          12.473
+        ]
+      },
+      "best_realistic_model": "ridge_calendar",
+      "best_vs_naive_mae_reduction_pct": 26.4,
+      "env_gain_lgbm_mae_pct": 1.1,
+      "env_gain_ridge_mae_pct": -0.6,
+      "oracle_gain_lgbm_mae_pct": 5.9,
+      "test_mean_visits": 35.64,
+      "noise_floor_mae": 9.629,
+      "best_gap_to_floor_pct": 4.8,
+      "_meta": {
+        "simulated": true,
+        "n": 357,
+        "split": "walk-forward weekly, test 2025-12-21..2026-12-20",
+        "note": "Dự báo lượt khám 1–7 ngày; dữ liệu vận hành MÔ PHỎNG, môi trường thật",
+        "updated_at": "2026-12-21T23:41:14"
+      }
+    },
+    "peak_weeks": {
+      "threshold_visits_week": 277.0,
+      "quantile": 0.75,
+      "n_weeks": 51,
+      "n_peak_weeks_actual": 12,
+      "by_model": {
+        "seasonal_naive": {
+          "precision": 0.333,
+          "recall": 0.333,
+          "f1": 0.333,
+          "tp": 4,
+          "fp": 8,
+          "fn": 8
+        },
+        "ridge_calendar": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 12
+        },
+        "ridge_env_obs": {
+          "precision": 0.5,
+          "recall": 0.167,
+          "f1": 0.25,
+          "tp": 2,
+          "fp": 2,
+          "fn": 10
+        },
+        "ridge_env_oracle": {
+          "precision": 0.5,
+          "recall": 0.083,
+          "f1": 0.143,
+          "tp": 1,
+          "fp": 1,
+          "fn": 11
+        },
+        "lgbm_calendar": {
+          "precision": 0.286,
+          "recall": 0.167,
+          "f1": 0.211,
+          "tp": 2,
+          "fp": 5,
+          "fn": 10
+        },
+        "lgbm_env_obs": {
+          "precision": 0.25,
+          "recall": 0.167,
+          "f1": 0.2,
+          "tp": 2,
+          "fp": 6,
+          "fn": 10
+        },
+        "lgbm_env_oracle": {
+          "precision": 0.5,
+          "recall": 0.25,
+          "f1": 0.333,
+          "tp": 3,
+          "fp": 3,
+          "fn": 9
+        },
+        "true_mu": {
+          "precision": 0.667,
+          "recall": 0.333,
+          "f1": 0.444,
+          "tp": 4,
+          "fp": 2,
+          "fn": 8
+        }
+      },
+      "_meta": {
+        "simulated": true,
+        "n": 51,
+        "split": "walk-forward weekly, test 2025-12-21..2026-12-20",
+        "note": "Tuần cao điểm = tổng tuần ≥ P75 của 52 tuần trước",
+        "updated_at": "2026-12-21T23:41:14"
+      }
+    },
+    "drug_demand": {
+      "method": "top-down: ridge_calendar × tỉ lệ đơn vị/lượt khám 56 ngày",
+      "top_down_wape_pct": 16.35,
+      "naive_wape_pct": 25.93,
+      "by_sku": {
+        "D02": {
+          "top_down": 15.5,
+          "naive": 24.0
+        },
+        "D03": {
+          "top_down": 14.6,
+          "naive": 24.1
+        },
+        "D10": {
+          "top_down": 16.6,
+          "naive": 26.0
+        },
+        "D14": {
+          "top_down": 21.8,
+          "naive": 29.7
+        },
+        "D15": {
+          "top_down": 23.9,
+          "naive": 33.5
+        },
+        "D20": {
+          "top_down": 13.1,
+          "naive": 22.5
+        },
+        "D22": {
+          "top_down": 18.1,
+          "naive": 29.9
+        },
+        "D25": {
+          "top_down": 15.2,
+          "naive": 25.2
+        },
+        "D28": {
+          "top_down": 22.5,
+          "naive": 33.7
+        },
+        "D29": {
+          "top_down": 32.0,
+          "naive": 46.0
+        }
+      },
+      "_meta": {
+        "simulated": true,
+        "n": 520,
+        "split": "walk-forward weekly, test 2025-12-21..2026-12-20",
+        "note": "WAPE nhu cầu tuần theo mã thuốc",
+        "updated_at": "2026-12-21T23:41:14"
+      }
+    },
+    "next7": {
+      "origin": "2026-12-20",
+      "model": "ridge_calendar",
+      "visits_by_day": {
+        "2026-12-21": 35.0,
+        "2026-12-22": 33.6,
+        "2026-12-23": 34.2,
+        "2026-12-24": 33.0,
+        "2026-12-25": 33.9,
+        "2026-12-26": 46.8,
+        "2026-12-27": 44.6
+      },
+      "visits_week_total": 261.1,
+      "drug_units_week": {
+        "D02": 72.5,
+        "D03": 59.6,
+        "D10": 57.3,
+        "D14": 32.2,
+        "D15": 17.5,
+        "D20": 115.8,
+        "D22": 25.3,
+        "D25": 99.3,
+        "D28": 15.1,
+        "D29": 12.7
+      },
+      "_meta": {
+        "simulated": true,
+        "n": 7,
+        "split": "fit on all data",
+        "note": "Dự báo tuần tới cho demo (MÔ PHỎNG)",
+        "updated_at": "2026-12-21T23:41:14"
+      }
+    }
+  },
+  "inventory": {
+    "backtest": {
+      "days": 364,
+      "skus": 10,
+      "replications": 30,
+      "manual_cover_weeks": 2.0,
+      "manual_issue_rule": "random",
+      "service_z": 1.65,
+      "demand_units_year": 25568,
+      "policies": {
+        "fefo_fixed": {
+          "fill_rate_pct": {
+            "mean": 99.97,
+            "ci95": [
+              99.96,
+              99.97
+            ]
+          },
+          "unmet": {
+            "mean": 8.0,
+            "ci95": [
+              6.46,
+              9.54
+            ]
+          },
+          "stockout_days": {
+            "mean": 2.23,
+            "ci95": [
+              1.82,
+              2.65
+            ]
+          },
+          "stockout_sku_days": {
+            "mean": 2.7,
+            "ci95": [
+              2.18,
+              3.22
+            ]
+          },
+          "expired_units": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "expired_value": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "avg_inv_value": {
+            "mean": 51542347.54,
+            "ci95": [
+              51439237.06,
+              51645458.03
+            ]
+          },
+          "holding_cost": {
+            "mean": 10308469.51,
+            "ci95": [
+              10287847.41,
+              10329091.61
+            ]
+          },
+          "lost_margin": {
+            "mean": 132341.67,
+            "ci95": [
+              105472.27,
+              159211.06
+            ]
+          },
+          "total_cost": {
+            "mean": 10440811.17,
+            "ci95": [
+              10404477.52,
+              10477144.83
+            ]
+          },
+          "orders": {
+            "mean": 510.0,
+            "ci95": [
+              510.0,
+              510.0
+            ]
+          },
+          "near_alert_lots": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "near_alert_then_expired": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "fefo_forecast": {
+          "fill_rate_pct": {
+            "mean": 99.6,
+            "ci95": [
+              99.57,
+              99.63
+            ]
+          },
+          "unmet": {
+            "mean": 103.03,
+            "ci95": [
+              95.24,
+              110.83
+            ]
+          },
+          "stockout_days": {
+            "mean": 5.93,
+            "ci95": [
+              5.47,
+              6.39
+            ]
+          },
+          "stockout_sku_days": {
+            "mean": 11.27,
+            "ci95": [
+              10.53,
+              12.0
+            ]
+          },
+          "expired_units": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "expired_value": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "avg_inv_value": {
+            "mean": 40473366.05,
+            "ci95": [
+              40370727.29,
+              40576004.8
+            ]
+          },
+          "holding_cost": {
+            "mean": 8094673.21,
+            "ci95": [
+              8074145.46,
+              8115200.96
+            ]
+          },
+          "lost_margin": {
+            "mean": 2546020.83,
+            "ci95": [
+              2283030.53,
+              2809011.14
+            ]
+          },
+          "total_cost": {
+            "mean": 10640694.04,
+            "ci95": [
+              10378140.97,
+              10903247.11
+            ]
+          },
+          "orders": {
+            "mean": 510.0,
+            "ci95": [
+              510.0,
+              510.0
+            ]
+          },
+          "near_alert_lots": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "near_alert_then_expired": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "manual": {
+          "fill_rate_pct": {
+            "mean": 99.97,
+            "ci95": [
+              99.96,
+              99.97
+            ]
+          },
+          "unmet": {
+            "mean": 8.0,
+            "ci95": [
+              6.46,
+              9.54
+            ]
+          },
+          "stockout_days": {
+            "mean": 2.23,
+            "ci95": [
+              1.82,
+              2.65
+            ]
+          },
+          "stockout_sku_days": {
+            "mean": 2.7,
+            "ci95": [
+              2.18,
+              3.22
+            ]
+          },
+          "expired_units": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "expired_value": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "avg_inv_value": {
+            "mean": 51542347.54,
+            "ci95": [
+              51439237.06,
+              51645458.03
+            ]
+          },
+          "holding_cost": {
+            "mean": 10308469.51,
+            "ci95": [
+              10287847.41,
+              10329091.61
+            ]
+          },
+          "lost_margin": {
+            "mean": 132341.67,
+            "ci95": [
+              105472.27,
+              159211.06
+            ]
+          },
+          "total_cost": {
+            "mean": 10440811.17,
+            "ci95": [
+              10404477.52,
+              10477144.83
+            ]
+          },
+          "orders": {
+            "mean": 510.0,
+            "ci95": [
+              510.0,
+              510.0
+            ]
+          },
+          "near_alert_lots": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "near_alert_then_expired": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "expired_value_reduction_pct": null,
+      "stockout_days_reduction_pct": -165.9,
+      "avg_inv_value_reduction_pct": 21.5,
+      "total_cost_saving_vnd_year": {
+        "mean": -199883,
+        "ci95": [
+          -463702,
+          63936
+        ]
+      },
+      "_meta": {
+        "simulated": true,
+        "n": 30,
+        "split": "backtest 2025-12-22..2026-12-20",
+        "note": "Chi phí = giá trị thuốc hủy + chi phí giữ tồn + lãi gộp mất do thiếu thuốc (giá nhập 75% giá bán, GIẢ ĐỊNH)",
+        "updated_at": "2026-12-21T23:36:11"
+      }
+    },
+    "tradeoff": {
+      "points": [
+        {
+          "policy": "fefo_fixed",
+          "cover_weeks": 2.0,
+          "z": null,
+          "fill_rate_pct": 99.97,
+          "avg_inv_value": 51542347.54,
+          "expired_value": 0.0,
+          "stockout_days": 2.23,
+          "total_cost": 10440811.17
+        },
+        {
+          "policy": "fefo_forecast",
+          "cover_weeks": null,
+          "z": 0.84,
+          "fill_rate_pct": 99.27,
+          "avg_inv_value": 33218821.49,
+          "expired_value": 0.0,
+          "stockout_days": 23.3,
+          "total_cost": 11786870.96
+        },
+        {
+          "policy": "fefo_forecast",
+          "cover_weeks": null,
+          "z": 1.28,
+          "fill_rate_pct": 99.47,
+          "avg_inv_value": 37108750.36,
+          "expired_value": 0.0,
+          "stockout_days": 10.9,
+          "total_cost": 10804636.74
+        },
+        {
+          "policy": "fefo_forecast",
+          "cover_weeks": null,
+          "z": 1.65,
+          "fill_rate_pct": 99.6,
+          "avg_inv_value": 40473366.05,
+          "expired_value": 0.0,
+          "stockout_days": 5.93,
+          "total_cost": 10640694.04
+        },
+        {
+          "policy": "fefo_forecast",
+          "cover_weeks": null,
+          "z": 2.05,
+          "fill_rate_pct": 99.7,
+          "avg_inv_value": 44062415.27,
+          "expired_value": 0.0,
+          "stockout_days": 3.57,
+          "total_cost": 10727003.89
+        },
+        {
+          "policy": "manual",
+          "cover_weeks": 1.0,
+          "z": null,
+          "fill_rate_pct": 87.91,
+          "avg_inv_value": 16776222.47,
+          "expired_value": 0.0,
+          "stockout_days": 158.57,
+          "total_cost": 82453356.16
+        },
+        {
+          "policy": "manual",
+          "cover_weeks": 1.5,
+          "z": null,
+          "fill_rate_pct": 99.11,
+          "avg_inv_value": 32761539.6,
+          "expired_value": 0.0,
+          "stockout_days": 29.3,
+          "total_cost": 12043768.75
+        },
+        {
+          "policy": "manual",
+          "cover_weeks": 2.0,
+          "z": null,
+          "fill_rate_pct": 99.97,
+          "avg_inv_value": 51542347.54,
+          "expired_value": 0.0,
+          "stockout_days": 2.23,
+          "total_cost": 10440811.17
+        },
+        {
+          "policy": "manual",
+          "cover_weeks": 3.0,
+          "z": null,
+          "fill_rate_pct": 100.0,
+          "avg_inv_value": 89837511.03,
+          "expired_value": 0.0,
+          "stockout_days": 0.0,
+          "total_cost": 17967502.21
+        },
+        {
+          "policy": "manual",
+          "cover_weeks": 4.0,
+          "z": null,
+          "fill_rate_pct": 100.0,
+          "avg_inv_value": 128141823.36,
+          "expired_value": 0.0,
+          "stockout_days": 0.0,
+          "total_cost": 25628364.67
+        }
+      ],
+      "equal_service": [
+        {
+          "z": 0.84,
+          "fill_rate_pct": 99.27,
+          "avg_inv_value": 33218821.49,
+          "manual_avg_inv_value_same_fill": 36255643,
+          "inv_reduction_pct": 8.4
+        },
+        {
+          "z": 1.28,
+          "fill_rate_pct": 99.47,
+          "avg_inv_value": 37108750.36,
+          "manual_avg_inv_value_same_fill": 40623273,
+          "inv_reduction_pct": 8.7
+        },
+        {
+          "z": 1.65,
+          "fill_rate_pct": 99.6,
+          "avg_inv_value": 40473366.05,
+          "manual_avg_inv_value_same_fill": 43462232,
+          "inv_reduction_pct": 6.9
+        },
+        {
+          "z": 2.05,
+          "fill_rate_pct": 99.7,
+          "avg_inv_value": 44062415.27,
+          "manual_avg_inv_value_same_fill": 45646047,
+          "inv_reduction_pct": 3.5
+        }
+      ],
+      "_meta": {
+        "simulated": true,
+        "n": 30,
+        "split": "backtest grid",
+        "note": "Đường đánh đổi: thủ công theo số tuần dự trữ vs FEFO+dự báo theo hệ số z",
+        "updated_at": "2026-12-21T23:36:11"
+      }
+    },
+    "stress": {
+      "description": "Mua theo đợt lớn 8 tuần (lấy chiết khấu) + lô giao tới chỉ còn 10–50% hạn dùng",
+      "manual_cover_weeks": 8.0,
+      "supplier_remaining_life_share": [
+        0.1,
+        0.5
+      ],
+      "policies": {
+        "fefo_fixed": {
+          "fill_rate_pct": {
+            "mean": 100.0,
+            "ci95": [
+              100.0,
+              100.0
+            ]
+          },
+          "unmet": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "stockout_days": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "stockout_sku_days": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "expired_units": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "expired_value": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "avg_inv_value": {
+            "mean": 281150995.01,
+            "ci95": [
+              281048221.9,
+              281253768.11
+            ]
+          },
+          "holding_cost": {
+            "mean": 56230199.0,
+            "ci95": [
+              56209644.38,
+              56250753.62
+            ]
+          },
+          "lost_margin": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "total_cost": {
+            "mean": 56230199.0,
+            "ci95": [
+              56209644.38,
+              56250753.62
+            ]
+          },
+          "orders": {
+            "mean": 510.0,
+            "ci95": [
+              510.0,
+              510.0
+            ]
+          },
+          "near_alert_lots": {
+            "mean": 46.4,
+            "ci95": [
+              43.75,
+              49.05
+            ]
+          },
+          "near_alert_then_expired": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "fefo_forecast": {
+          "fill_rate_pct": {
+            "mean": 99.67,
+            "ci95": [
+              99.61,
+              99.72
+            ]
+          },
+          "unmet": {
+            "mean": 84.67,
+            "ci95": [
+              70.84,
+              98.49
+            ]
+          },
+          "stockout_days": {
+            "mean": 3.8,
+            "ci95": [
+              3.54,
+              4.06
+            ]
+          },
+          "stockout_sku_days": {
+            "mean": 9.0,
+            "ci95": [
+              8.04,
+              9.96
+            ]
+          },
+          "expired_units": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "expired_value": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "avg_inv_value": {
+            "mean": 56051080.96,
+            "ci95": [
+              55974940.2,
+              56127221.72
+            ]
+          },
+          "holding_cost": {
+            "mean": 11210216.19,
+            "ci95": [
+              11194988.04,
+              11225444.34
+            ]
+          },
+          "lost_margin": {
+            "mean": 2290427.5,
+            "ci95": [
+              1955063.55,
+              2625791.45
+            ]
+          },
+          "total_cost": {
+            "mean": 13500643.69,
+            "ci95": [
+              13166844.81,
+              13834442.58
+            ]
+          },
+          "orders": {
+            "mean": 449.0,
+            "ci95": [
+              449.0,
+              449.0
+            ]
+          },
+          "near_alert_lots": {
+            "mean": 41.1,
+            "ci95": [
+              38.81,
+              43.39
+            ]
+          },
+          "near_alert_then_expired": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "manual": {
+          "fill_rate_pct": {
+            "mean": 100.0,
+            "ci95": [
+              100.0,
+              100.0
+            ]
+          },
+          "unmet": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "stockout_days": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "stockout_sku_days": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "expired_units": {
+            "mean": 487.83,
+            "ci95": [
+              448.32,
+              527.34
+            ]
+          },
+          "expired_value": {
+            "mean": 48374782.5,
+            "ci95": [
+              43997053.63,
+              52752511.37
+            ]
+          },
+          "avg_inv_value": {
+            "mean": 280486030.61,
+            "ci95": [
+              280362485.18,
+              280609576.04
+            ]
+          },
+          "holding_cost": {
+            "mean": 56097206.12,
+            "ci95": [
+              56072497.04,
+              56121915.21
+            ]
+          },
+          "lost_margin": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "total_cost": {
+            "mean": 104471988.62,
+            "ci95": [
+              100107061.28,
+              108836915.96
+            ]
+          },
+          "orders": {
+            "mean": 510.0,
+            "ci95": [
+              510.0,
+              510.0
+            ]
+          },
+          "near_alert_lots": {
+            "mean": 161.1,
+            "ci95": [
+              156.83,
+              165.37
+            ]
+          },
+          "near_alert_then_expired": {
+            "mean": 31.63,
+            "ci95": [
+              29.74,
+              33.53
+            ]
+          }
+        }
+      },
+      "total_cost_saving_vnd_year": 90971345,
+      "fefo_only_expired_saving_vnd_year": 48374782,
+      "_meta": {
+        "simulated": true,
+        "n": 30,
+        "split": "backtest 2025-12-22..2026-12-20",
+        "note": "Kịch bản giả định để kiểm tra độ nhạy; cần dữ liệu pilot xác nhận tần suất xảy ra",
+        "updated_at": "2026-12-21T23:36:13"
+      }
+    }
+  },
+  "business": {
+    "market": {
+      "tam_clinics": 536,
+      "tam_vnd_year": 9583680000,
+      "sam_clinics": 375,
+      "sam_hanoi_clinics": 192,
+      "sam_vnd_year": 4905000000,
+      "som_clinics": 100,
+      "som_vnd_year": 1308000000,
+      "som_share_of_sam_pct": 26.7,
+      "arpa_vnd_month": 1090000,
+      "_meta": {
+        "simulated": false,
+        "n": 536,
+        "split": "none",
+        "note": "TAM: cơ sở TMH HN (S01) + TP.HCM (S22) × giá gói Nâng cao; SAM: phòng khám nhỏ 1–3 ghế (70% giả định) × ARPA; SOM: kịch bản cơ sở năm 3",
+        "updated_at": "2026-12-22T00:25:32"
+      }
+    },
+    "unit_economics": {
+      "arpa_vnd_month": 1090000,
+      "gross_margin_vnd_month": 940000,
+      "gross_margin_pct": 86.2,
+      "lifetime_months": 50,
+      "ltv_vnd": 47000000,
+      "cac_vnd": 3000000,
+      "cac_net_of_setup_vnd": 1900000,
+      "ltv_cac": 15.7,
+      "payback_months": 3.2,
+      "_meta": {
+        "simulated": false,
+        "n": null,
+        "split": null,
+        "note": "Giả định giá/chi phí ở config.yaml > business",
+        "updated_at": "2026-12-22T00:25:32"
+      }
+    },
+    "value_to_clinic": {
+      "scopes_per_day": 22.7,
+      "hours_saved_month": 24.6,
+      "time_value_vnd_month": 7376850,
+      "inventory_capital_freed_vnd": 11068981,
+      "holding_value_vnd_month": 184483,
+      "expiry_avoided_upper_vnd_month": 4031232,
+      "value_base_vnd_month": 7561333,
+      "price_advanced_vnd_month": 1490000,
+      "price_basic_vnd_month": 690000,
+      "roi_basic_x": 10.7,
+      "roi_advanced_base_x": 5.1,
+      "price_share_of_value_pct": 19.7,
+      "_meta": {
+        "simulated": true,
+        "n": null,
+        "split": null,
+        "note": "Thời gian tiết kiệm/ca là giả định; tồn kho từ backtest MÔ PHỎNG",
+        "updated_at": "2026-12-22T00:25:32"
+      }
+    },
+    "financials": {
+      "conservative": {
+        "years": [
+          {
+            "year": 1,
+            "clinics_end": 8,
+            "revenue": 74760000,
+            "subscription": 56680000,
+            "cogs": 15936000,
+            "gross_margin_pct": 78.7,
+            "opex": 321120000,
+            "ebitda": -262296000,
+            "new_clinics": 9.0
+          },
+          {
+            "year": 2,
+            "clinics_end": 30,
+            "revenue": 314070000,
+            "subscription": 260510000,
+            "cogs": 59952000,
+            "gross_margin_pct": 80.9,
+            "opex": 978340000,
+            "ebitda": -724222000,
+            "new_clinics": 26.8
+          },
+          {
+            "year": 3,
+            "clinics_end": 60,
+            "revenue": 687150000,
+            "subscription": 604950000,
+            "cogs": 120240000,
+            "gross_margin_pct": 82.5,
+            "opex": 1201300000,
+            "ebitda": -634390000,
+            "new_clinics": 41.1
+          }
+        ],
+        "cum_cash_y3": -1620908000,
+        "max_cash_deficit": 1620908000,
+        "breakeven_month": null,
+        "clinics_needed_breakeven_y3": 96
+      },
+      "base": {
+        "years": [
+          {
+            "year": 1,
+            "clinics_end": 15,
+            "revenue": 140175000,
+            "subscription": 106275000,
+            "cogs": 29880000,
+            "gross_margin_pct": 78.7,
+            "opex": 344850000,
+            "ebitda": -234555000,
+            "new_clinics": 16.9
+          },
+          {
+            "year": 2,
+            "clinics_end": 50,
+            "revenue": 530475000,
+            "subscription": 444175000,
+            "cogs": 99960000,
+            "gross_margin_pct": 81.2,
+            "opex": 1027450000,
+            "ebitda": -596935000,
+            "new_clinics": 43.2
+          },
+          {
+            "year": 3,
+            "clinics_end": 100,
+            "revenue": 1145250000,
+            "subscription": 1008250000,
+            "cogs": 200400000,
+            "gross_margin_pct": 82.5,
+            "opex": 1283500000,
+            "ebitda": -338650000,
+            "new_clinics": 68.5
+          }
+        ],
+        "cum_cash_y3": -1170140000,
+        "max_cash_deficit": 1170140000,
+        "breakeven_month": 35
+      },
+      "optimistic": {
+        "years": [
+          {
+            "year": 1,
+            "clinics_end": 25,
+            "revenue": 233625000,
+            "subscription": 177125000,
+            "cogs": 49800000,
+            "gross_margin_pct": 78.7,
+            "opex": 378750000,
+            "ebitda": -194925000,
+            "new_clinics": 28.2
+          },
+          {
+            "year": 2,
+            "clinics_end": 80,
+            "revenue": 852975000,
+            "subscription": 716675000,
+            "cogs": 159960000,
+            "gross_margin_pct": 81.2,
+            "opex": 1102450000,
+            "ebitda": -409435000,
+            "new_clinics": 68.1
+          },
+          {
+            "year": 3,
+            "clinics_end": 150,
+            "revenue": 1738950000,
+            "subscription": 1542350000,
+            "cogs": 300720000,
+            "gross_margin_pct": 82.7,
+            "opex": 1372900000,
+            "ebitda": 65330000,
+            "new_clinics": 98.3
+          }
+        ],
+        "cum_cash_y3": -539030000,
+        "max_cash_deficit": 669218333,
+        "breakeven_month": 24
+      },
+      "_meta": {
+        "simulated": false,
+        "n": null,
+        "split": null,
+        "note": "Kế hoạch tài chính 3 năm × 3 kịch bản (giả định)",
+        "updated_at": "2026-12-22T00:25:32"
+      }
+    },
+    "ab_test": {
+      "baseline_activation": 0.45,
+      "target_activation": 0.55,
+      "alpha": 0.05,
+      "power": 0.8,
+      "n_per_arm": 392,
+      "n_total": 784,
+      "metric": "Tỷ lệ bệnh nhân tái khám đúng hẹn (tin nhắc Zalo OA kèm ảnh trước–sau vs tin chữ)",
+      "unit": "bệnh nhân",
+      "_meta": {
+        "simulated": false,
+        "n": null,
+        "split": null,
+        "note": "Cỡ mẫu kiểm định 2 tỷ lệ, 2 phía",
+        "updated_at": "2026-12-22T00:25:32"
+      }
+    },
+    "ask": {
+      "amount_vnd": 1500000000,
+      "runway_months": 18,
+      "max_cash_deficit_base_vnd": 1170140000,
+      "use_of_funds": {
+        "product_ai": 0.4,
+        "pilot_sales": 0.25,
+        "compliance_regulatory": 0.15,
+        "ops_support": 0.1,
+        "buffer": 0.1
+      },
+      "_meta": {
+        "simulated": false,
+        "n": null,
+        "split": null,
+        "note": "Pre-seed = thâm hụt tiền mặt lớn nhất kịch bản cơ sở × 1,2",
+        "updated_at": "2026-12-22T00:25:32"
+      }
+    }
+  }
+}

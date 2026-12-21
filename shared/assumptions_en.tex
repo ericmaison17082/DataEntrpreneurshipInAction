@@ -1,0 +1,28 @@
+% TỰ SINH bởi scripts/make_assumptions_tex.py từ config.yaml
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+\textbf{Group} & \textbf{Parameter} & \textbf{Value} & \textbf{Basis / validation}\\\midrule\endhead
+Simulation & Mean visits per open day & 35 & Range 25–45, interviews\\
+Simulation & Negative binomial dispersion $k$ & 12 & Assumption\\
+Simulation & Weekend factor & 1.30 & After-hours clinic\\
+Simulation & PM2.5 effect (per +10 µg/m³, lag 1–3 d) & +4\% & Literature 0.84\%–10\% \cite{S16}\\
+Simulation & Season-change effect (per 1°C) & +2\% & Assumption\\
+Simulation & Child / endoscopy / revisit share & 40\% / 65\% / 25\% & Assumption, interviews\\
+Simulation & Template protocols / SKUs & 7 / 10 & To be approved by ENT advisor\\
+Drug cabinet & Shelf life & 18–36 months & Assumption\\
+Drug cabinet & Remaining life at delivery & 35\%–95\% & Purchase invoices (Test Card 2)\\
+Drug cabinet & Lead time & 1–3 days & Assumption\\
+Drug cabinet & Manual par level & 2 weeks & Interviews\\
+Drug cabinet & Cost / retail price & 75\% & Assumption\\
+Drug cabinet & Holding cost & 20\%/year & Assumption\\
+Business & Share of 1–3 chair clinics & 70\% & Survey\\
+Business & Basic / Advanced price (k VND/month) & 690 / 1,490 & SME SaaS benchmark \cite{S23}\\
+Business & Advanced plan mix & 50\% & Assumption\\
+Business & Setup fee / capture card cost (k VND) & 2,000 / 900 & Assumption\\
+Business & Cost to serve (k VND/clinic/month) & 150 & Assumption\\
+Business & Churn & 2\%/month & Cohort tracking\\
+Business & CAC (million VND) & 3 & Measured in pilot\\
+Business & Minutes saved per scope & 2.5 & Test Card 1\\
+Business & Value of 1 doctor-hour (k VND) & 300 & Assumption\\
+\bottomrule
+\end{longtable}

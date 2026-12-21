@@ -1,0 +1,74 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Đội ngũ sáng lập theo mô hình chữ T}
+
+Mỗi thành viên có một chuyên môn sâu (nét dọc của chữ T) và hiểu biết rộng về các mảng khác (nét ngang) để thay thế nhau khi cần. Vai trò dưới đây là đề xuất cho giai đoạn pre-seed.
+
+\begin{table}[H]
+\centering\small
+\caption{Vai trò đội ngũ (mô hình chữ T)}\label{tab:team}
+\begin{tabularx}{\textwidth}{@{}L{3.3cm}L{3.2cm}Y@{}}
+\toprule
+\textbf{Thành viên} & \textbf{Vai trò} & \textbf{Chuyên sâu / hiểu biết rộng}\\\midrule
+Đào Mai Sơn (trưởng nhóm) & CEO, Product \& Data & Sâu: kỹ thuật dữ liệu, pipeline, mô hình dự báo, tài chính. Rộng: sản phẩm, pháp lý dữ liệu\\
+Nguyễn Thị Nhã Linh & Thị trường \& Vận hành & Sâu: nghiên cứu thị trường, giá thuốc, quan hệ nhà phân phối, Test Card. Rộng: bán hàng, chăm sóc khách hàng\\
+Nguyễn Minh Dương & Sản phẩm \& Trải nghiệm & Sâu: web/ứng dụng, giao diện bác sĩ, tích hợp Zalo OA. Rộng: PLG, phân tích hành vi người dùng\\
+Nguyễn Đức Anh & AI \& Thị giác máy tính & Sâu: lọc ảnh, nhận vùng, Grad-CAM, bản nháp truy hồi, capture card. Rộng: hạ tầng, bảo mật\\
+Bác sĩ TMH (đang mời) & Cố vấn chuyên môn & Duyệt phác đồ mẫu, thư viện thuật ngữ, kịch bản Concierge; đảm bảo nguyên tắc Human-in-the-loop\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Thỏa thuận làm việc nhóm (Team Agreement)}
+
+\begin{itemize}
+\item \textbf{Mục tiêu chung:} nộp báo cáo, demo và pitch đúng hạn; mọi con số có nguồn hoặc ghi rõ là giả định.
+\item \textbf{Nhịp làm việc:} họp 30 phút tối thứ Hai và tối Chủ nhật; cập nhật tiến độ trong bảng prompt và kế hoạch dự án; trả lời tin nhắn nhóm trong 12 giờ.
+\item \textbf{Ra quyết định:} chuyên môn nào người đó quyết; quyết định ảnh hưởng chung thì biểu quyết đa số, trưởng nhóm quyết khi hòa. Mọi thay đổi về nội dung y khoa phải qua cố vấn bác sĩ.
+\item \textbf{Định nghĩa hoàn thành (Definition of Done):} chạy lại từ đầu không lỗi; số liệu đã ghi vào \code{experiment_results.json}; có biểu đồ hai ngôn ngữ; có ghi chú What – So what – Now what; một thành viên khác đã xem lại.
+\item \textbf{Xử lý xung đột:} nêu thẳng trong buổi họp gần nhất, dựa trên dữ liệu; nếu không thống nhất, nhờ giảng viên góp ý.
+\item \textbf{Thuyết trình:} cả bốn thành viên đều trình bày phần mình phụ trách.
+\end{itemize}
+
+\section{Đạo đức dữ liệu theo khung 5C}
+
+Khung 5C \cite{loukides2018ethics} được áp dụng cùng với Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 và Nghị định 356/2025/NĐ-CP \cite{S07,S08}.
+
+\begin{table}[H]
+\centering\small
+\caption{Áp dụng khung đạo đức dữ liệu 5C}\label{tab:5c}
+\begin{tabularx}{\textwidth}{@{}L{2.5cm}Y@{}}
+\toprule
+\textbf{Nguyên tắc} & \textbf{Cách \SF{} thực hiện}\\\midrule
+Consent – Đồng ý & Bệnh nhân (hoặc phụ huynh) đồng ý riêng cho: lưu ảnh nội soi; nhận tin qua Zalo; dùng ảnh đã ẩn danh để cải thiện mô hình. Có thể rút lại bất cứ lúc nào.\\
+Clarity – Rõ ràng & Mẫu đồng ý ngắn, ngôn ngữ thường, nói rõ dữ liệu nào, dùng làm gì, lưu bao lâu, ai được xem.\\
+Consistency – Nhất quán & Dữ liệu chỉ dùng đúng mục đích đã đồng ý; không bán, không chia sẻ cho bên thứ ba (Luật 91/2025 cấm mua bán dữ liệu cá nhân).\\
+Control – Kiểm soát & Phòng khám giữ khóa giải mã bảng định danh; ảnh gắn mã giả danh; nhật ký truy cập; bệnh nhân yêu cầu xem, xóa dữ liệu.\\
+Consequences – Hệ quả & Đánh giá tác động trước khi xử lý dữ liệu sức khỏe; AI chỉ là bản nháp để tránh hậu quả của dự đoán sai; kiểm tra thiên lệch khi dữ liệu huấn luyện là của nước ngoài hoặc một thiết bị.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Quản trị rủi ro}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Ma trận rủi ro (K: khả năng, T: tác động; C/TB/T = cao/trung bình/thấp)}\label{tab:ruiro}
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}ccY@{}}
+\toprule
+\textbf{Rủi ro} & \textbf{K} & \textbf{T} & \textbf{Biện pháp}\\\midrule
+Bác sĩ không đổi thói quen, không kích hoạt & C & C & Concierge trước khi xây; đo kích hoạt 7 ngày; giao diện 1 chạm\\
+Giả định thời gian tiết kiệm/ca sai & TB & C & Test Card 1 bấm giờ 100 ca; điều chỉnh giá theo giá trị đo được\\
+Phần mềm bị xếp là TTBYT sớm hơn dự kiến & TB & C & Giai đoạn 1 không đưa thông tin hỗ trợ chẩn đoán; tư vấn pháp lý; ngân sách công bố năm 2\\
+Lộ dữ liệu bệnh nhân & T & C & Tách PII, mã hóa, phân quyền, nhật ký, đánh giá tác động; bảo hiểm trách nhiệm\\
+Bản nháp AI sai làm phiếu sai & TB & C & Bác sĩ bắt buộc duyệt; chỉ số bảo vệ tỷ lệ sửa; không dùng chữ “chẩn đoán”\\
+Không kết nối được máy nội soi & TB & TB & Ba cơ chế (thư mục, capture card, tải tay); thử trước tại phòng khám\\
+Đối thủ lớn thêm tính năng tương tự & TB & TB & Tập trung ngách TMH, thư viện thuật ngữ, quan hệ bác sĩ; có thể hợp tác tích hợp\\
+Thị trường ngách quá nhỏ & C & C & Mở rộng TP.HCM năm 2, kiến trúc không phụ thuộc chuyên khoa\\
+Lợi ích tủ thuốc thấp (ít thuốc hủy) & TB & TB & Test Card 2; nếu thấp thì đưa vào gói Cơ bản\\
+Phụ thuộc dữ liệu môi trường bên ngoài & T & T & Mô hình theo lịch vẫn hoạt động khi mất dữ liệu PM2.5\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{document}

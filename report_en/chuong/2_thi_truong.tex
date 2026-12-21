@@ -1,0 +1,107 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Target customer segment}
+
+The niche \SF{} targets is \textbf{private ENT clinics and after-hours clinics with 1–3 examination chairs in Hanoi} that already own a standard endoscope (for example models from Ouman Medical, Chammed, Medt) and run their own drug cabinet. The team provisionally assumes that about 70\% of ENT facilities are this size; the figure will be validated by a survey (Appendix~\ref{ch:giadinh}).
+
+Why a narrow niche rather than “every clinic”: (i) ENT endoscopy is standardized enough for one terminology library and report template to work out of the box; (ii) the owner-doctor is both the user and the buyer, so the sales cycle is short; (iii) ENT drug demand is sensitive to weather and air quality, which enables the forecasting module – a differentiator that general clinic software lacks.
+
+\section{Customer personas}
+
+\begin{table}[H]
+\centering\small
+\caption{Persona 1 – Owner-doctor of a small ENT clinic}\label{tab:persona1}
+\begin{tabularx}{\textwidth}{@{}L{3.1cm}Y@{}}
+\toprule
+\textbf{Profile} & Dr. Minh, 42, ENT specialist level I; works at a public hospital in the morning and runs his own 2-chair clinic in the evenings and at weekends in a western ward of Hanoi; one nurse who is also the cashier.\\
+\textbf{Goals} & Examine quickly but thoroughly; keep regular patients; never run out of or overstock drugs; comply with electronic-prescription rules.\\
+\textbf{A working day} & 18:00–21:30, 30–45 visits; about two thirds include endoscopy. After each endoscopy he picks a sharp image, types a description and prints the report. At weekends he reconciles the drug book and calls distributors.\\
+\textbf{Pains} & 3–5 minutes of paperwork per case; moving children blur the images; patients forget old reports so comparison is hard; near-expiry drugs are found too late; paediatric antibiotics run out in polluted weeks.\\
+\textbf{Buying barriers} & Fear of complex software and learning time; worry about patient data leaks; does not want to replace the endoscope; dislikes high fixed costs.\\
+\textbf{Typical quote} & “I need 30 more minutes every evening to see patients, not to type reports.”\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Persona 2 – Parent of a child patient}\label{tab:persona2}
+\begin{tabularx}{\textwidth}{@{}L{3.1cm}Y@{}}
+\toprule
+\textbf{Profile} & Ms. Hà, 33, office worker; her 5-year-old often has otitis media and rhinosinusitis in the cold season.\\
+\textbf{Goals} & Short waiting time; a clear understanding of her child's condition; knowing whether the child is better than last time; buying all drugs at the clinic.\\
+\textbf{Pains} & Long waits at peak hours; blurry printed reports; lost old reports; once the clinic ran out of a drug and she had to find a pharmacy late at night.\\
+\textbf{Channels} & Zalo, parent groups on social media; trusts recommendations from other parents.\\
+\textbf{What makes a difference} & Receiving before–after endoscopy images on Zalo; follow-up reminders; the clinic always has paediatric drugs in stock.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Persona 1 is the \textbf{buyer and user}; persona 2 is the \textbf{beneficiary} who helps the doctor retain patients – the reason doctors are willing to pay for follow-up reminders via Zalo OA.
+
+\section{Market size: TAM, SAM, SOM}
+
+The market is estimated \textbf{bottom-up}: number of facilities × expected revenue per facility per year, rather than a percentage of the healthcare software market (Table~\ref{tab:tamsam}).
+
+\begin{table}[H]
+\centering\small
+\caption{TAM, SAM, SOM estimate (bottom-up, per year)}\label{tab:tamsam}
+\begin{tabularx}{\textwidth}{@{}L{1.4cm}Y L{2.2cm}L{2.6cm}@{}}
+\toprule
+\textbf{Level} & \textbf{Definition and calculation} & \textbf{Facilities} & \textbf{Value/year}\\\midrule
+TAM & All active ENT facilities in Hanoi (275) and Ho Chi Minh City (261) \cite{S01,S22} × Advanced price × 12 months & \NTamClinics & \NTamValue{} billion VND\\
+SAM & Small 1–3 chair clinics (70\% \gd) × average revenue per clinic (ARPA \NArpa{} thousand VND/month); of which Hanoi \NSamHanoi{} & \NSamClinics & \NSamValue{} billion VND\\
+SOM & Paying clinics at the end of year 3 in the base scenario (\NSomShare\% of SAM) & \NSomClinics & \NSomValue{} billion VND\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The numbers reveal an important fact: \textbf{the Hanoi ENT niche alone is small} (\NSamHanoi{} clinics). A product team cannot live on this market alone. The growth plan (Chapter~\ref{ch:tangtruong}) therefore treats Hanoi as the \emph{proof} market, expands to Ho Chi Minh City from year 2, and keeps a specialty-agnostic architecture to move later into other clinics that use endoscopy (gastroenterology, obstetrics–gynaecology, dentistry). The TAM is thus a lower bound of the real market.
+
+\section{Competitors and alternatives}
+
+Following Chapter 6 of the course, “we have no competitors” is never the right answer: the biggest competitors of \SF{} are \textbf{current habits} (notebooks, Excel, Zalo) and \textbf{software bundled with endoscopes}.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{\SF{} compared with existing alternatives}\label{tab:doithu}
+\begin{tabularx}{\textwidth}{@{}L{2.9cm}*{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\textbf{Criterion} & \textbf{FPT.eClinic, Nanosoft, Medisoft, VNPT Home\&Clinic} & \textbf{Endoscope bundled software} & \textbf{Notebook / Excel / Zalo} & \textbf{\SF}\\\midrule
+Prescribing, basic stock & Yes & No & Manual & Yes\\
+Connects to any endoscope brand & Limited & One brand & No & Yes\\
+Blur filtering, ENT draft descriptions & No & No & No & Yes\\
+Follow-up image comparison & Limited & Yes (local) & No & Yes, via Zalo\\
+Lot-level FEFO issuing, expiry alerts & Partly & No & No & Yes\\
+Demand forecast from PM2.5, weather & No & No & No & Yes\\
+Cost for a 1–3 chair clinic & Medium–high & Bought with device & Near 0 & Low, monthly\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Sources: FPT.eClinic is used in ENT clinics \cite{S17}; Nanosoft is cloud software for clinic chains \cite{S18}; VNPT Home\&Clinic has been deployed in 158 clinics in Can Tho \cite{S20,S24}. The table is the team's qualitative assessment and needs to be verified by trialling each product.
+
+\textbf{Positioning.} \SF{} does not compete head-on with full clinic-management systems (HIS) but is a \emph{specialized layer for endoscopy and the drug cabinet}. It can run on its own in clinics without software, or connect to existing software through data export/import later. The biggest risk is large vendors adding similar features; the team's defensibility lies in its Vietnamese ENT terminology library, environment-driven forecasting models and direct relationships with doctors in the niche.
+
+\section{SWOT analysis}
+
+\begin{table}[H]
+\centering\small
+\caption{SWOT analysis}\label{tab:swot}
+\begin{tabularx}{\textwidth}{@{}YY@{}}
+\toprule
+\textbf{Strengths (S)} & \textbf{Weaknesses (W)}\\
+– Independent of endoscope brand & – No real operational data yet, only simulation\\
+– Combines three jobs (endoscopy, stock, forecasting) in one flow & – No experience selling to healthcare\\
+– Team strong in data, AI and data engineering & – Small Hanoi ENT niche\\
+– Low operating cost, high gross margin & – Depends on an advisory doctor to review content\\\midrule
+\textbf{Opportunities (O)} & \textbf{Threats (T)}\\
+– E-prescription rules drive digitization \cite{S20} & – Large vendors may add endoscopy features\\
+– Air pollution makes ENT demand volatile \cite{S15} & – Software may qualify as a medical device \cite{S09,S10}\\
+– Public Vietnamese endoscopy dataset \cite{S11} & – The 2025 Personal Data Protection Law raises compliance cost \cite{S07}\\
+– Expansion to other endoscopy specialties & – Doctors are reluctant to change habits\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{document}

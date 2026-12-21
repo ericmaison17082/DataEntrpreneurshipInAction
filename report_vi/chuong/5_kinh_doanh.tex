@@ -1,0 +1,89 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Lean Canvas}
+
+Lean Canvas \cite{maurya2012running} tóm tắt mô hình kinh doanh trên một trang (Hình~\ref{fig:leancanvas}). Các ô được điền theo thứ tự rủi ro: vấn đề và phân khúc khách hàng trước, giải pháp sau.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, x=1cm, y=1cm]
+\tikzset{cell/.style={draw=sfdark, fill=sfcream, anchor=north west, inner sep=3pt, align=left}}
+\def\LCw{3.0}\def\LCH{6.4}\def\LCh{3.2}
+% hàng trên: 5 cột
+\node[cell, text width=\LCw cm-6pt, minimum height=\LCH cm] at (0,0) {\textbf{1. Vấn đề}\\– 3–5 phút làm phiếu/ca nội soi\\– Đứt gãy ảnh, phiếu tái khám\\– Tủ thuốc sổ/Excel: sai tồn, cận hạn, thiếu thuốc mùa ô nhiễm\\[2pt]\textbf{Phương án hiện có:} phần mềm kèm máy, Excel, Zalo, phần mềm phòng khám tổng quát};
+\node[cell, text width=\LCw cm-6pt, minimum height=\LCh cm] at (\LCw,0) {\textbf{4. Giải pháp}\\– Lọc ảnh mờ, phiếu nháp 1 chạm\\– Kê đơn gắn kho FEFO\\– Dự báo 7 ngày theo PM2.5};
+\node[cell, text width=\LCw cm-6pt, minimum height=\LCh cm] at (\LCw,-\LCh) {\textbf{8. Chỉ số then chốt}\\– OMTM: phiếu được duyệt/tuần/phòng khám\\– Tỷ lệ kích hoạt 7 ngày\\– Tỷ lệ tái khám đúng hẹn};
+\node[cell, text width=\LCw cm-6pt, minimum height=\LCH cm] at (2*\LCw,0) {\textbf{3. Giá trị độc nhất}\\“Thêm thời gian khám, bớt giấy tờ – tủ thuốc tự biết nhập gì trước mùa ô nhiễm.”\\[2pt]Dùng ngay với máy nội soi đang có; bác sĩ luôn là người quyết định.\\[2pt]\textbf{Khái niệm cấp cao:} “Trợ lý vận hành cho phòng khám nội soi”};
+\node[cell, text width=\LCw cm-6pt, minimum height=\LCh cm] at (3*\LCw,0) {\textbf{9. Lợi thế khó sao chép}\\– Thư viện thuật ngữ TMH tiếng Việt\\– Mô hình dự báo theo môi trường\\– Quan hệ với bác sĩ cố vấn};
+\node[cell, text width=\LCw cm-6pt, minimum height=\LCh cm] at (3*\LCw,-\LCh) {\textbf{5. Kênh}\\– Bán trực tiếp, demo tại phòng khám\\– Đại lý máy nội soi\\– Hội nhóm bác sĩ TMH, giới thiệu};
+\node[cell, text width=\LCw cm-6pt, minimum height=\LCH cm] at (4*\LCw,0) {\textbf{2. Phân khúc khách hàng}\\– Phòng khám TMH tư nhân 1–3 ghế, Hà Nội (\NSamHanoi{} cơ sở)\\– Phòng khám ngoài giờ\\[2pt]\textbf{Người dùng sớm:} bác sĩ trẻ có máy nội soi, đang chuyển sang kê đơn điện tử};
+% hàng dưới: 2 ô
+\node[cell, text width=2.5*\LCw cm-6pt, minimum height=1.9cm] at (0,-\LCH) {\textbf{7. Cơ cấu chi phí}\\– Nhân sự sản phẩm, AI; cố vấn bác sĩ\\– Hạ tầng đám mây, Zalo OA; tuân thủ dữ liệu cá nhân\\– Công bố TTBYT cho giai đoạn 2; CAC \NCac{} triệu đồng/phòng khám};
+\node[cell, text width=2.5*\LCw cm-6pt, minimum height=1.9cm] at (2.5*\LCw,-\LCH) {\textbf{6. Dòng doanh thu}\\– Thuê bao tháng: Cơ bản \NPriceBasic{}k, Nâng cao \NPriceAdv{}k đồng\\– Phí cài đặt 2 triệu đồng (gồm capture card)\\– ARPA \NArpa{}k đồng/tháng; biên gộp \NGmPct\%};
+\end{tikzpicture}}
+\caption{Lean Canvas của \SF{} (số thứ tự là thứ tự điền ô)}\label{fig:leancanvas}
+\end{figure}
+
+\section{Gói sản phẩm và định giá}
+
+\SF{} bán theo mô hình B2B SaaS, thu phí thuê bao tháng theo phòng khám (Bảng~\ref{tab:goi}). Mức giá được neo theo hai mốc: (i) phần mềm quản lý cho doanh nghiệp nhỏ tại Việt Nam phổ biến ở mức 399.000–999.000 đồng/tháng kèm phí khởi tạo 1–3 triệu đồng \cite{S23}; (ii) giá trị \SF{} tạo ra cho phòng khám (Mục~\ref{sec:giatri}). Phương pháp định giá là \emph{theo giá trị}: giá chỉ chiếm một phần nhỏ giá trị tạo ra, để quyết định mua trở nên dễ dàng.
+
+\begin{table}[H]
+\centering\small
+\caption{Các gói dịch vụ \gd}\label{tab:goi}
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}YY@{}}
+\toprule
+ & \textbf{Cơ bản – \NPriceBasic{} nghìn đồng/tháng} & \textbf{Nâng cao – \NPriceAdv{} nghìn đồng/tháng}\\\midrule
+Nội soi & Lấy ảnh mọi hãng, lọc ảnh mờ, phiếu nháp 1 chạm, so sánh tái khám & Như gói Cơ bản\\
+Tủ thuốc & – & Kê đơn gắn kho FEFO, cảnh báo trùng hoạt chất, cận hạn, nhập kho từ hóa đơn\\
+Dự báo & – & Dự báo lượt khám, nhu cầu thuốc 7 ngày, gợi ý định mức nhập\\
+Bệnh nhân & – & Nhắc tái khám qua Zalo OA kèm ảnh trước–sau\\
+Phí cài đặt & \multicolumn{2}{c}{2 triệu đồng một lần, gồm capture card UVC và hướng dẫn tại chỗ}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Nhóm giả định 50\% khách hàng chọn gói Nâng cao, cho doanh thu bình quân \NArpa{} nghìn đồng/phòng khám/tháng. Chiến lược mở bán là gói Cơ bản miễn phí 30 ngày đầu để giảm rào cản thử (xem PLG ở Chương~\ref{ch:tangtruong}).
+
+\section{Giá trị tạo ra cho phòng khám}\label{sec:giatri}
+
+\begin{table}[H]
+\centering\small
+\caption{Ước tính giá trị cho một phòng khám 2 ghế mỗi tháng}\label{tab:giatri}
+\begin{tabularx}{\textwidth}{@{}YL{3.2cm}L{3.4cm}@{}}
+\toprule
+\textbf{Nguồn giá trị} & \textbf{Giá trị/tháng} & \textbf{Căn cứ}\\\midrule
+Thời gian bác sĩ: \NScopesDay{} ca nội soi/ngày × 2,5 phút tiết kiệm/ca × 26 ngày = \NHoursSaved{} giờ & \NTimeValue{} triệu đồng & Mô phỏng; 2,5 phút và 300.000 đồng/giờ là giả định\\
+Vốn tồn kho giải phóng \NCapitalFreed{} triệu đồng × 20\%/năm & \NHoldingValue{} nghìn đồng & Backtest \SIM\\
+\textbf{Cộng (cơ sở)} & \textbf{\NValueBase{} triệu đồng} & \\
+Thuốc hủy tránh được (chỉ khi mua đợt lớn, lô ngắn hạn) & tới \NExpiryUpperMonth{} triệu đồng & Kịch bản căng thẳng, cận trên\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Với giá trị cơ sở \NValueBase{} triệu đồng/tháng, giá gói Nâng cao chỉ bằng \NPriceShare\% giá trị tạo ra, tức phòng khám nhận về khoảng \NRoiAdv{} lần số tiền bỏ ra (gói Cơ bản: \NRoiBasic{} lần, chỉ tính thời gian). Thành phần lớn nhất là thời gian của bác sĩ – cũng là giả định cần kiểm chứng sớm nhất bằng Test Card Concierge (Chương~\ref{ch:tangtruong}).
+
+\section{Unit economics}
+
+\begin{table}[H]
+\centering\small
+\caption{Unit economics cho một phòng khám \gd}\label{tab:unit}
+\begin{tabularx}{\textwidth}{@{}YL{5.2cm}@{}}
+\toprule
+\textbf{Chỉ số} & \textbf{Giá trị}\\\midrule
+Doanh thu bình quân/phòng khám/tháng (ARPA) & \NArpa{} nghìn đồng\\
+Chi phí phục vụ/tháng (đám mây, lưu ảnh, Zalo OA, hỗ trợ) & 150 nghìn đồng\\
+Lãi gộp/tháng (biên gộp) & \NGmMonth{} nghìn đồng (\NGmPct\%)\\
+Tỷ lệ rời bỏ & 2\%/tháng → vòng đời \NLifeMonths{} tháng\\
+Giá trị vòng đời khách hàng (LTV = lãi gộp × vòng đời) & \NLtv{} triệu đồng\\
+Chi phí có khách hàng (CAC) & \NCac{} triệu đồng (\NCacNet{} triệu sau phí cài đặt)\\
+LTV/CAC & \NLtvCac{} lần\\
+Thời gian hoàn vốn CAC & \NPayback{} tháng\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+LTV/CAC cao hơn nhiều so với ngưỡng tham chiếu 3 lần, nhưng nhóm coi đây là \emph{giả thuyết}: tỷ lệ rời bỏ 2\%/tháng và CAC 3 triệu đồng chưa được đo. Hai rủi ro chính: CAC thực tế có thể cao hơn nhiều nếu phải thăm phòng khám nhiều lần; tỷ lệ rời bỏ có thể cao trong 3 tháng đầu nếu bác sĩ không hình thành thói quen duyệt phiếu. Vì vậy chỉ số cần theo dõi sát nhất là kích hoạt và giữ chân theo nhóm khách hàng (cohort).
+\end{document}

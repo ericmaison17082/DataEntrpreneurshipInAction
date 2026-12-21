@@ -1,0 +1,15 @@
+# Lõi: dữ liệu, dự báo, tủ thuốc, biểu đồ, web demo, slide
+numpy>=1.26
+pandas>=2.1
+pyyaml>=6.0
+requests>=2.31
+scikit-learn>=1.4
+lightgbm>=4.3
+statsmodels>=0.14
+matplotlib>=3.8
+pillow>=10.0
+opencv-python>=4.9
+streamlit>=1.50
+plotly>=5.20
+python-pptx>=1.0
+scipy>=1.11

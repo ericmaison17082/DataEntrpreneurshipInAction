@@ -1,0 +1,28 @@
+% TỰ SINH bởi scripts/make_assumptions_tex.py từ config.yaml
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+\textbf{Nhóm} & \textbf{Tham số} & \textbf{Giá trị} & \textbf{Căn cứ / kiểm chứng}\\\midrule\endhead
+Mô phỏng & Lượt khám TB/ngày mở cửa & 35 & Khoảng 25–45, phỏng vấn\\
+Mô phỏng & Độ phân tán nhị thức âm $k$ & 12 & Giả định\\
+Mô phỏng & Hệ số cuối tuần & 1,30 & Phòng khám ngoài giờ\\
+Mô phỏng & Hiệu ứng PM2.5 (mỗi +10 µg/m³, trễ 1–3 ngày) & +4\% & Tài liệu 0,84\%–10\% \cite{S16}\\
+Mô phỏng & Hiệu ứng giao mùa (mỗi 1°C) & +2\% & Giả định\\
+Mô phỏng & Tỷ lệ trẻ em / nội soi / tái khám & 40\% / 65\% / 25\% & Giả định, phỏng vấn\\
+Mô phỏng & Số phác đồ mẫu / mã thuốc & 7 / 10 & Cần bác sĩ cố vấn duyệt\\
+Tủ thuốc & Hạn dùng lô thuốc & 18–36 tháng & Giả định\\
+Tủ thuốc & Hạn còn lại khi nhận lô & 35\%–95\% & Hóa đơn nhập (Test Card 2)\\
+Tủ thuốc & Thời gian giao hàng & 1–3 ngày & Giả định\\
+Tủ thuốc & Định mức thủ công & 2 tuần & Phỏng vấn\\
+Tủ thuốc & Giá nhập / giá bán & 75\% & Giả định\\
+Tủ thuốc & Chi phí giữ tồn & 20\%/năm & Giả định\\
+Kinh doanh & Tỷ lệ phòng khám 1–3 ghế & 70\% & Khảo sát\\
+Kinh doanh & Giá Cơ bản / Nâng cao (nghìn đồng/tháng) & 690 / 1.490 & Tham chiếu SaaS SME \cite{S23}\\
+Kinh doanh & Tỷ lệ chọn gói Nâng cao & 50\% & Giả định\\
+Kinh doanh & Phí cài đặt / giá vốn capture card (nghìn đồng) & 2.000 / 900 & Giả định\\
+Kinh doanh & Chi phí phục vụ (nghìn đồng/phòng khám/tháng) & 150 & Giả định\\
+Kinh doanh & Tỷ lệ rời bỏ & 2\%/tháng & Đo theo cohort\\
+Kinh doanh & CAC (triệu đồng) & 3 & Đo trong pilot\\
+Kinh doanh & Phút tiết kiệm/ca nội soi & 2,5 & Test Card 1\\
+Kinh doanh & Giá trị 1 giờ bác sĩ (nghìn đồng) & 300 & Giả định\\
+\bottomrule
+\end{longtable}

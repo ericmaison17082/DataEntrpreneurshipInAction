@@ -1,0 +1,74 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{T-shaped founding team}
+
+Each member has one deep specialty (the vertical bar of the T) and broad knowledge of other areas (the horizontal bar) so they can cover for each other. The roles below are proposed for the pre-seed stage.
+
+\begin{table}[H]
+\centering\small
+\caption{Team roles (T-shaped model)}\label{tab:team}
+\begin{tabularx}{\textwidth}{@{}L{3.3cm}L{3.2cm}Y@{}}
+\toprule
+\textbf{Member} & \textbf{Role} & \textbf{Deep / broad}\\\midrule
+Đào Mai Sơn (team lead) & CEO, Product \& Data & Deep: data engineering, pipelines, forecasting models, finance. Broad: product, data law\\
+Nguyễn Thị Nhã Linh & Market \& Operations & Deep: market research, drug prices, distributor relations, Test Cards. Broad: sales, customer care\\
+Nguyễn Minh Dương & Product \& Experience & Deep: web/app, doctor-facing UI, Zalo OA integration. Broad: PLG, user-behaviour analytics\\
+Nguyễn Đức Anh & AI \& Computer Vision & Deep: blur filtering, region recognition, Grad-CAM, retrieval drafts, capture card. Broad: infrastructure, security\\
+ENT doctor (being invited) & Clinical advisor & Reviews template protocols, terminology library, Concierge scripts; safeguards the human-in-the-loop principle\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Team agreement}
+
+\begin{itemize}
+\item \textbf{Shared goal:} deliver the report, demo and pitch on time; every number has a source or is clearly marked as an assumption.
+\item \textbf{Cadence:} 30-minute meetings on Monday and Sunday evenings; progress updated in the prompt table and project plan; reply to team messages within 12 hours.
+\item \textbf{Decisions:} each specialty decides within its area; shared decisions by majority vote, the team lead breaks ties. Any change to medical content goes through the advisory doctor.
+\item \textbf{Definition of Done:} reruns from scratch without errors; metrics written to \code{experiment_results.json}; bilingual charts; What – So what – Now what notes; reviewed by another member.
+\item \textbf{Conflict resolution:} raise it openly at the next meeting, based on data; if unresolved, ask the lecturers for advice.
+\item \textbf{Presentation:} all four members present the part they own.
+\end{itemize}
+
+\section{Data ethics: the 5C framework}
+
+The 5C framework \cite{loukides2018ethics} is applied together with the Personal Data Protection Law 91/2025/QH15 and Decree 356/2025/ND-CP \cite{S07,S08}.
+
+\begin{table}[H]
+\centering\small
+\caption{Applying the 5C data-ethics framework}\label{tab:5c}
+\begin{tabularx}{\textwidth}{@{}L{2.5cm}Y@{}}
+\toprule
+\textbf{Principle} & \textbf{How \SF{} applies it}\\\midrule
+Consent & Patients (or parents) give separate consent for: storing endoscopy images; receiving messages on Zalo; using de-identified images to improve models. Consent can be withdrawn at any time.\\
+Clarity & Short consent forms in plain language stating which data, for what purpose, for how long and who can see them.\\
+Consistency & Data are used only for the consented purpose; never sold or shared with third parties (Law 91/2025 prohibits trading personal data).\\
+Control & The clinic holds the key to the identity table; images carry pseudonymous IDs; access logs; patients can request to view or delete their data.\\
+Consequences & Impact assessment before processing health data; AI outputs are drafts to avoid the consequences of wrong predictions; bias checks when training data are foreign or from a single device.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Risk management}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Risk matrix (L: likelihood, I: impact; H/M/L = high/medium/low)}\label{tab:ruiro}
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}ccY@{}}
+\toprule
+\textbf{Risk} & \textbf{L} & \textbf{I} & \textbf{Mitigation}\\\midrule
+Doctors do not change habits, no activation & H & H & Concierge before building; measure 7-day activation; one-tap UI\\
+Time-saved-per-case assumption is wrong & M & H & Test Card 1 timing 100 cases; adjust price to measured value\\
+Software classified as a medical device earlier than expected & M & H & Phase 1 gives no diagnostic-support information; legal advice; declaration budget in year 2\\
+Patient data leak & L & H & PII separation, encryption, access control, logs, impact assessment; liability insurance\\
+Wrong AI draft leads to a wrong report & M & H & Mandatory doctor approval; edit-rate guardrail; never use the word “diagnosis”\\
+Cannot connect to the endoscope & M & M & Three mechanisms (folder, capture card, upload); test at the clinic first\\
+Large competitor adds similar features & M & M & Focus on the ENT niche, terminology library, doctor relationships; possible integration partnership\\
+Niche market too small & H & H & Expand to Ho Chi Minh City in year 2, specialty-agnostic architecture\\
+Low cabinet benefit (few write-offs) & M & M & Test Card 2; if low, move it into the Basic plan\\
+Dependence on external environmental data & L & L & Calendar model still works without PM2.5 data\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{document}

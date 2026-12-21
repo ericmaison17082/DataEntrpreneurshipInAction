@@ -1,0 +1,61 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Context and opportunity}
+
+Private ENT clinics are where Hanoi residents go when a child has otitis media, an adult has rhinosinusitis, or a sore throat lingers. Most of them are small: one to three examination chairs, an owner-doctor who is also the manager, a standard endoscope and a drug cabinet serving patients on the spot. According to aggregated licensing data, Hanoi has \textbf{275 active ENT facilities} out of 476 license records \cite{S01}; a typical ENT endoscopy costs 200,000–300,000 VND \cite{S02}, and up to 405,000–1,040,000 VND in high-end private hospitals \cite{S03,S04}.
+
+Three trends make this the right time to start a company in this niche:
+\begin{itemize}
+\item \textbf{Mandatory digitization.} Circular 26/2025/TT-BYT requires electronic prescriptions, with a roadmap from hospitals (before 01/10/2025) to other healthcare facilities (before 01/01/2026) \cite{S20,S21}. Many small clinics still rely on paper records or fragmented software \cite{S20}, so they now have to choose a digital tool.
+\item \textbf{Persistent air pollution.} Hanoi's average PM2.5 in 2022 was more than 3.12 times the WHO guideline \cite{S15}; time-series studies link a 10~µg/m³ increase in PM2.5 to more hospital admissions for upper respiratory infections at lags of 0–3 days \cite{S16}. For an ENT clinic this means sudden surges in patients and drug consumption by season and air quality.
+\item \textbf{Endoscopy data and AI models are available.} The ENTRep dataset (Thong Nhat Hospital, ACM Multimedia 2025) provides 566 Vietnamese ENT endoscopy images with bilingual descriptions \cite{S11}; compact image models run on ordinary computers without a GPU.
+\end{itemize}
+
+\section{5W1H analysis}
+
+The team used the 5W1H framework (Chapter 3 of the course \cite{it5305e}) to define the problem before discussing technology (Table~\ref{tab:5w1h}).
+
+\begin{table}[H]
+\centering\small
+\caption{5W1H analysis of the problem addressed by \SF}\label{tab:5w1h}
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}Y@{}}
+\toprule
+\textbf{Question} & \textbf{Answer}\\\midrule
+\textbf{Who} has the problem? & The owner-doctor of a 1–3 chair ENT clinic (buyer and main user); the nurse/cashier who also keeps the stock; parents of child patients and returning patients (indirect beneficiaries).\\
+\textbf{What} is the problem? & (1) Manual endoscopy reports take 3–5 minutes per case; (2) follow-up data are broken by lost paper reports and blurry printouts; (3) the drug cabinet is managed in notebooks/Excel, with wrong stock, near-expiry drugs and stock-outs in peak season.\\
+\textbf{When} is it worst? & Evening and weekend peak hours, season changes and weeks of air pollution; November to April.\\
+\textbf{Where}? & Private clinics and after-hours clinics in the wards and communes of Hanoi under the two-tier local government model (126 commune-level units) \cite{S06}.\\
+\textbf{Why} is it unsolved? & Existing clinic-management software is not specialized in ENT endoscopy; software bundled with endoscopes only captures and prints and is tied to one brand; no tool links stock to environment-driven forecasts.\\
+\textbf{How} to solve it? & Brand-agnostic SaaS: capture images via a watched folder or capture card, AI filters images and drafts descriptions for the doctor to approve, prescriptions linked to FEFO stock, 7-day demand forecasts from calendar and PM2.5.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Vision, mission and core values}
+
+\textbf{Vision.} To become the default “operations assistant” of specialty clinics that perform endoscopy in Vietnam, starting with ENT.
+
+\textbf{Mission.} To give small-clinic doctors their time back for patients by automating the paperwork around endoscopy and the drug cabinet.
+
+\textbf{Core values.} \emph{The doctor decides} (human-in-the-loop): AI only produces drafts, never diagnostic conclusions. \emph{Hardware independence}: works with the endoscope the clinic already owns. \emph{Honest data}: every published number has a source or is clearly marked as an assumption or simulation.
+
+\section{Methodology}
+
+The project applies three methods from the course:
+\begin{itemize}
+\item \textbf{Lean Startup} \cite{ries2011lean}: the Build–Measure–Learn loop with the smallest possible MVP. In this project, “build” means the prototype and web demo; “measure” means the data experiments; “learn” is recorded as What – So what – Now what in Chapter~\ref{ch:thucnghiem}.
+\item \textbf{Customer Development and Design Thinking} \cite{blank2013startup}: empathy through two personas, defining pains, sketching solutions, validating with Concierge and Wizard-of-Oz Test Cards.
+\item \textbf{Data-informed thinking}: data are the main basis, but decisions also draw on the expertise of the advisory doctor, which matters in healthcare where correlation is not causation \cite{croll2013lean}.
+\end{itemize}
+
+\section{Scope and data-transparency principles}
+
+This is a pre-seed project: the team does not operate commercially yet and has not installed the product in a real clinic. The report distinguishes three kinds of data:
+\begin{enumerate}
+\item \textbf{Real public data}: Hanoi air quality and weather for \NSimDays{} days, January 2023 to December 2026, from Open-Meteo \cite{S19}; service and drug prices; the number of ENT facilities; ENTRep endoscopy images and the 5-class ear endoscopy dataset \cite{S11,S13}.
+\item \textbf{Calibrated simulated data} \SIM: visits, prescriptions and drug lots of a 2-chair clinic, generated from parameters taken from the literature and assumptions (Appendix~\ref{ch:giadinh}).
+\item \textbf{Business assumptions}: prices, costs, churn and the financial plan, clearly marked as assumptions and tied to a validation plan.
+\end{enumerate}
+Every number in the report is generated automatically from a single source (\code{experiment_results.json}) so the Vietnamese and English versions always match.
+\end{document}

@@ -1,0 +1,94 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Solution overview}
+
+\SF{} is positioned as a \textbf{clinical operations and drug-cabinet platform} (Clinical Ops Copilot \& Smart Inventory). The product has three closed-loop modules around a visit: \emph{endoscopy and one-tap reports}, \emph{prescribing linked to a FEFO drug cabinet}, and \emph{environment-driven peak forecasting}. Figure~\ref{fig:kientruc} shows the data flow.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=0.45cm and 0.5cm,
+  box/.style={draw=sfdark, rounded corners=2pt, fill=sfcream, align=center, minimum height=0.9cm, text width=2.7cm},
+  ai/.style={box, fill=sfblue!35},
+  doc/.style={box, fill=white, draw=sfbluedark, very thick},
+  arr/.style={-{Stealth[length=2mm]}, sfdark}]
+\node[box] (scope) {Endoscope\\(any brand)};
+\node[box, below=of scope] (in) {Watch Folder /\\UVC capture card /\\Manual upload};
+\node[ai, right=of in] (blur) {Blur filtering,\\region recognition};
+\node[ai, right=of blur] (draft) {Draft description\\(terminology library)};
+\node[doc, above=of draft] (doctor) {\textbf{Doctor approves}\\report \& prescription};
+\node[box, right=of draft] (ehr) {Image record by\\pseudonymous ID};
+\node[box, below=of ehr] (zalo) {Follow-up reminders,\\before–after (Zalo OA)};
+\node[box, below=of draft] (rx) {Prescribe from\\template protocols};
+\node[ai, below=of blur] (fefo) {FEFO issuing,\\duplicate ingredient, expiry};
+\node[box, below=of in] (env) {PM2.5, weather\\(Open-Meteo)};
+\node[ai, below=of fefo] (fc) {7-day forecast:\\visits, drugs};
+\node[box, right=of fc] (order) {Suggested\\reorder quantities};
+\draw[arr] (scope) -- (in); \draw[arr] (in) -- (blur); \draw[arr] (blur) -- (draft);
+\draw[arr] (draft) -- (doctor); \draw[arr] (doctor) -| (ehr); \draw[arr] (ehr) -- (zalo);
+\draw[arr] (doctor) -- ++(-2.2,0) |- (rx); \draw[arr] (rx) -- (fefo);
+\draw[arr] (env) |- (fc); \draw[arr] (fefo) -- (fc); \draw[arr] (fc) -- (order);
+\end{tikzpicture}
+\caption{\SF{} data flow; blue blocks use data/AI models, and every output passes through the doctor}\label{fig:kientruc}
+\end{figure}
+
+\section{Module 1 – Brand-agnostic endoscope connection and one-tap reports}
+
+\textbf{Hardware connection.} Small clinics use endoscopes from many brands, each with its own capture software. \SF{} does not replace that software but acquires images in three ways: (1) a \emph{Watch Folder} that monitors the folder where the endoscope software saves images; (2) an \emph{HDMI/AV capture card using the UVC standard} that captures the video stream from the endoscope's monitor output, seen by the computer as a webcam; (3) \emph{manual upload} when neither works. Option (2) needs a low-cost device that is included in the setup fee.
+
+\textbf{Blur filtering.} Moving children blur images, and doctors often review every frame. The system scores the sharpness of each image (variance of the Laplacian on a grayscale image) and suggests discarding images below a threshold. This is image processing, not diagnosis.
+
+\textbf{Draft description and one-tap approval.} The system recognizes the examined region (left/right ear, left/right nose, throat, larynx) and suggests description phrases in ENT terminology, ranked by frequency in the 566 real reports of the ENTRep dataset \cite{S11}. The doctor ticks, edits freely and approves; only approved reports are saved and printed.
+
+\textbf{Follow-up comparison.} Images are stored by pseudonymous patient ID and region, so doctors and parents can see the condition before and after treatment on screen or via Zalo.
+
+\section{Module 2 – Prescribing linked to a smart drug cabinet}
+
+The doctor selects one of the clinic's own template protocols (for example acute rhinosinusitis in adults), edits quantities and confirms. The system:
+\begin{itemize}
+\item \textbf{issues stock by FEFO} (First Expired, First Out): takes the lot with the nearest expiry date first and skips expired lots;
+\item \textbf{warns about duplicate active ingredients} – e.g. prescribing both Klamentin and Augmentin (both amoxicillin + clavulanic acid);
+\item \textbf{warns about near-expiry lots} at 60 and 90 days, and about shortages before the prescription is confirmed;
+\item \textbf{speeds up stock intake} from distributor invoices with optical character recognition (OCR), matching drug names to the cabinet catalogue.
+\end{itemize}
+
+\section{Module 3 – Peak and drug-demand forecasting}
+
+Every Sunday evening the system forecasts daily visits for the coming week and the demand for each drug, then suggests order quantities using \emph{10-day forecast + safety stock – usable stock}. Usable stock excludes lots that will expire within the cycle. The clinic owner chooses the safety level (factor $z$) to balance capital tied up in the cabinet against the risk of stock-outs. The model uses the calendar (day of week, month, Tết), recent visits and PM2.5/temperature from Open-Meteo \cite{S19}. Experimental results are in Chapter~\ref{ch:thucnghiem}.
+
+\section{Human-in-the-loop and the two-phase regulatory strategy}
+
+Under Decree 98/2021/ND-CP (amended by Decree 07/2023/ND-CP), software that meets the definition of a medical device is regulated as one, classified A–D by risk; classes A and B require a declaration of applicable standards \cite{S09,S10}. The team chose a two-phase path to reach the market quickly while staying compliant (Table~\ref{tab:phaply}).
+
+\begin{table}[H]
+\centering\small
+\caption{Two-phase product and regulatory strategy}\label{tab:phaply}
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}YY@{}}
+\toprule
+ & \textbf{Phase 1 – go to market} & \textbf{Phase 2 – expansion}\\\midrule
+Features & Blur filtering, region recognition, terminology library, follow-up comparison, FEFO cabinet, forecasting, reminders & Grad-CAM heat maps highlighting abnormal areas \cite{selvaraju2017gradcam}, reference condition suggestions\\
+Positioning & Operations software, no diagnostic-support information & Clinical-reference software – may be a medical device\\
+Procedure & No medical-device licence needed (to be confirmed by a legal expert) & Risk classification; if class A/B: declaration of applicable standards, clinical evaluation\\
+Budget & Within operating costs & 150 million VND in year 2 \gd{} (Chapter~\ref{ch:taichinh})\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In every interface and document, model outputs are called “drafts” or “reference suggestions”; the doctor must approve before any content becomes part of a patient record.
+
+\section{Architecture separating personal data}
+
+Health data are sensitive personal data under the Personal Data Protection Law 91/2025/QH15 (effective 01/01/2026) and Decree 356/2025/ND-CP \cite{S07,S08}. \SF{} separates identifying information (name, phone number) from endoscopy images: images are linked only to a pseudonymous ID; the identity table is encrypted and only the clinic holds the key; AI models only receive images stripped of metadata (EXIF, file names containing patient codes). Even in the web demo, ENTRep file names – which contain patient codes – are replaced by pseudonymous IDs before display. Details follow the 5C data-ethics framework in Chapter~\ref{ch:doingu}.
+
+\section{Prototype and web demo}
+
+The team built a Streamlit web demo with four tabs matching the three modules plus a clinic dashboard (Figure~\ref{fig:demo}). The demo runs on real ENTRep images and simulated operational data; the interface is in Vietnamese for local users.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{\textwidth}\centering\includegraphics[width=0.92\textwidth]{demo_tab1.png}\caption{Endoscopy: blur filtering (the simulated blurred image is flagged “suggest discarding”)}\end{subfigure}\\[0.3cm]
+\begin{subfigure}{0.49\textwidth}\centering\includegraphics[width=\textwidth]{demo_tab2.png}\caption{FEFO prescribing and expiry alerts}\end{subfigure}\hfill
+\begin{subfigure}{0.49\textwidth}\centering\includegraphics[width=\textwidth]{demo_tab3.png}\caption{Next-week forecast and reorder suggestions}\end{subfigure}
+\caption{\SF{} web demo interface (simulated operational data)}\label{fig:demo}
+\end{figure}
+\end{document}

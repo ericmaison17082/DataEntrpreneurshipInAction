@@ -1,0 +1,107 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Phân khúc khách hàng mục tiêu}
+
+Phân khúc ngách mà \SF{} chọn là \textbf{phòng khám chuyên khoa TMH tư nhân và phòng khám ngoài giờ có 1–3 ghế khám tại Hà Nội}, đã có máy nội soi phổ thông (ví dụ các dòng máy của Ouman Medical, Chammed, Medt) và tự duy trì tủ thuốc. Nhóm tạm giả định khoảng 70\% cơ sở TMH thuộc quy mô này; con số sẽ được kiểm chứng bằng khảo sát (Phụ lục~\ref{ch:giadinh}).
+
+Lý do chọn ngách hẹp thay vì “mọi phòng khám”: (i) quy trình nội soi TMH đủ chuẩn hóa để một thư viện thuật ngữ và mẫu phiếu dùng được ngay; (ii) bác sĩ chủ vừa là người dùng vừa là người ra quyết định mua, chu kỳ bán hàng ngắn; (iii) nhu cầu thuốc TMH nhạy với thời tiết và chất lượng không khí, tạo đất cho phân hệ dự báo – điểm khác biệt mà phần mềm phòng khám đa khoa không có.
+
+\section{Chân dung khách hàng (Persona)}
+
+\begin{table}[H]
+\centering\small
+\caption{Persona 1 – Bác sĩ chủ phòng khám TMH nhỏ}\label{tab:persona1}
+\begin{tabularx}{\textwidth}{@{}L{3.1cm}Y@{}}
+\toprule
+\textbf{Thông tin} & BS. Minh, 42 tuổi, bác sĩ chuyên khoa I TMH; sáng làm bệnh viện công, tối và cuối tuần khám tại phòng khám riêng 2 ghế ở một phường phía tây Hà Nội; 1 điều dưỡng kiêm thu ngân.\\
+\textbf{Mục tiêu} & Khám nhanh mà vẫn kỹ; giữ chân bệnh nhân quen; không để tủ thuốc thiếu hoặc tồn đọng; tuân thủ quy định kê đơn điện tử.\\
+\textbf{Một ngày làm việc} & 18h–21h30 khám 30–45 lượt; khoảng 2/3 ca có nội soi. Sau mỗi ca nội soi phải chọn ảnh rõ, gõ mô tả, in phiếu. Cuối tuần ngồi đối chiếu sổ thuốc và gọi nhà phân phối.\\
+\textbf{Nỗi đau} & 3–5 phút hành chính/ca; trẻ cựa quậy làm ảnh mờ; bệnh nhân quên phiếu cũ nên khó so sánh; phát hiện thuốc cận hạn khi đã quá muộn; hết kháng sinh nhi đúng tuần ô nhiễm.\\
+\textbf{Rào cản khi mua} & Sợ phần mềm phức tạp, mất thời gian học; lo dữ liệu bệnh nhân bị lộ; không muốn thay máy nội soi; ngại chi phí cố định cao.\\
+\textbf{Câu nói điển hình} & “Tôi cần thêm 30 phút mỗi tối để khám, không phải để gõ phiếu.”\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Persona 2 – Phụ huynh bệnh nhi}\label{tab:persona2}
+\begin{tabularx}{\textwidth}{@{}L{3.1cm}Y@{}}
+\toprule
+\textbf{Thông tin} & Chị Hà, 33 tuổi, nhân viên văn phòng, con 5 tuổi hay viêm tai giữa và viêm mũi xoang vào mùa lạnh.\\
+\textbf{Mục tiêu} & Con được khám nhanh, ít phải chờ; hiểu rõ tình trạng của con; biết con đã đỡ hơn lần trước hay chưa; mua đủ thuốc ngay tại phòng khám.\\
+\textbf{Nỗi đau} & Phải đợi lâu giờ cao điểm; phiếu in mờ, khó nhìn; làm mất phiếu cũ; có lần phòng khám hết thuốc phải chạy ra nhà thuốc ngoài lúc tối muộn.\\
+\textbf{Kênh} & Zalo, nhóm phụ huynh trên mạng xã hội; tin lời giới thiệu của phụ huynh khác.\\
+\textbf{Điều tạo khác biệt} & Nhận ảnh nội soi trước–sau qua Zalo; được nhắc lịch tái khám; phòng khám luôn có đủ thuốc nhi.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Persona 1 là \textbf{người mua và người dùng}; persona 2 là \textbf{người hưởng lợi} giúp bác sĩ giữ chân bệnh nhân – lý do bác sĩ sẵn sàng trả tiền cho tính năng nhắc tái khám qua Zalo OA.
+
+\section{Quy mô thị trường: TAM, SAM, SOM}
+
+Nhóm ước tính thị trường theo hướng \textbf{từ dưới lên} (bottom-up): số cơ sở × doanh thu kỳ vọng mỗi cơ sở mỗi năm, thay vì lấy một phần trăm của thị trường phần mềm y tế (Bảng~\ref{tab:tamsam}).
+
+\begin{table}[H]
+\centering\small
+\caption{Ước tính TAM, SAM, SOM (bottom-up, đơn vị năm)}\label{tab:tamsam}
+\begin{tabularx}{\textwidth}{@{}L{1.4cm}Y L{2.2cm}L{2.6cm}@{}}
+\toprule
+\textbf{Mức} & \textbf{Định nghĩa và cách tính} & \textbf{Số cơ sở} & \textbf{Giá trị/năm}\\\midrule
+TAM & Toàn bộ cơ sở TMH đang hoạt động tại Hà Nội (275) và TP.HCM (261) \cite{S01,S22} × giá gói Nâng cao × 12 tháng & \NTamClinics & \NTamValue{} tỷ đồng\\
+SAM & Phòng khám nhỏ 1–3 ghế (70\% \gd) × doanh thu bình quân mỗi phòng khám (ARPA \NArpa{} nghìn đồng/tháng); trong đó Hà Nội \NSamHanoi{} cơ sở & \NSamClinics & \NSamValue{} tỷ đồng\\
+SOM & Số phòng khám trả phí cuối năm 3 trong kịch bản cơ sở (\NSomShare\% SAM) & \NSomClinics & \NSomValue{} tỷ đồng\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Con số cho thấy một sự thật quan trọng: \textbf{ngách TMH của riêng Hà Nội nhỏ} (\NSamHanoi{} phòng khám). Một đội ngũ sản phẩm không thể sống chỉ bằng thị trường này. Vì vậy kế hoạch tăng trưởng (Chương~\ref{ch:tangtruong}) coi Hà Nội là thị trường \emph{chứng minh}, mở rộng sang TP.HCM từ năm 2, và giữ kiến trúc không phụ thuộc chuyên khoa để sau đó mở sang các phòng khám có nội soi khác (tiêu hóa, sản phụ khoa, răng hàm mặt). TAM vì thế là cận dưới của thị trường thật.
+
+\section{Đối thủ và phương án thay thế}
+
+Theo nguyên tắc của Chương 6 học phần, “không có đối thủ” không bao giờ là câu trả lời đúng: đối thủ lớn nhất của \SF{} là \textbf{thói quen hiện tại} (sổ sách, Excel, Zalo) và \textbf{phần mềm đi kèm máy nội soi}.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{So sánh \SF{} với các phương án hiện có}\label{tab:doithu}
+\begin{tabularx}{\textwidth}{@{}L{2.9cm}*{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+\textbf{Tiêu chí} & \textbf{FPT.eClinic, Nanosoft, Medisoft, VNPT Home\&Clinic} & \textbf{Phần mềm kèm máy nội soi} & \textbf{Sổ sách / Excel / Zalo} & \textbf{\SF}\\\midrule
+Kê đơn, quản lý kho cơ bản & Có & Không & Thủ công & Có\\
+Kết nối máy nội soi mọi hãng & Hạn chế & Chỉ 1 hãng & Không & Có\\
+Lọc ảnh mờ, bản nháp mô tả TMH & Không & Không & Không & Có\\
+So sánh ảnh tái khám & Hạn chế & Có (cục bộ) & Không & Có, gửi Zalo\\
+Xuất kho theo lô FEFO, cảnh báo cận hạn & Một phần & Không & Không & Có\\
+Dự báo nhu cầu theo PM2.5, thời tiết & Không & Không & Không & Có\\
+Chi phí với phòng khám 1–3 ghế & Trung bình–cao & Mua kèm máy & Gần 0 & Thấp, theo tháng\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Nguồn: FPT.eClinic được dùng tại phòng khám TMH \cite{S17}; Nanosoft là phần mềm quản lý chuỗi phòng khám trên điện toán đám mây \cite{S18}; VNPT Home\&Clinic đã triển khai 158 phòng khám ở Cần Thơ \cite{S20,S24}. Bảng là đánh giá định tính của nhóm và cần kiểm chứng bằng dùng thử từng sản phẩm.
+
+\textbf{Định vị.} \SF{} không cạnh tranh trực diện với phần mềm quản lý phòng khám tổng thể (HIS) mà là \emph{lớp chuyên biệt cho nội soi và tủ thuốc}, có thể chạy độc lập với phòng khám chưa dùng phần mềm, hoặc kết nối với phần mềm sẵn có qua xuất/nhập dữ liệu ở giai đoạn sau. Rủi ro lớn nhất là các nhà cung cấp lớn thêm tính năng tương tự; lợi thế phòng thủ của nhóm là thư viện thuật ngữ TMH tiếng Việt, mô hình dự báo theo môi trường và quan hệ trực tiếp với bác sĩ trong ngách.
+
+\section{Phân tích SWOT}
+
+\begin{table}[H]
+\centering\small
+\caption{Phân tích SWOT}\label{tab:swot}
+\begin{tabularx}{\textwidth}{@{}YY@{}}
+\toprule
+\textbf{Điểm mạnh (S)} & \textbf{Điểm yếu (W)}\\
+– Không phụ thuộc hãng máy nội soi & – Chưa có dữ liệu vận hành thật, mới có mô phỏng\\
+– Ghép ba bài toán (nội soi, kho, dự báo) trong một luồng & – Đội ngũ chưa có kinh nghiệm bán hàng y tế\\
+– Đội có năng lực dữ liệu, AI và kỹ sư dữ liệu & – Thị trường ngách TMH Hà Nội nhỏ\\
+– Chi phí vận hành thấp, biên gộp cao & – Phụ thuộc cố vấn bác sĩ để kiểm duyệt nội dung\\\midrule
+\textbf{Cơ hội (O)} & \textbf{Thách thức (T)}\\
+– Quy định kê đơn điện tử thúc đẩy số hóa \cite{S20} & – Đối thủ lớn có thể thêm tính năng nội soi\\
+– Ô nhiễm không khí làm nhu cầu TMH biến động mạnh \cite{S15} & – Yêu cầu pháp lý với phần mềm có thể là TTBYT \cite{S09,S10}\\
+– Bộ dữ liệu nội soi tiếng Việt công khai \cite{S11} & – Luật Bảo vệ dữ liệu cá nhân 2025 tăng chi phí tuân thủ \cite{S07}\\
+– Mở rộng sang chuyên khoa nội soi khác & – Bác sĩ ngại thay đổi thói quen\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{document}

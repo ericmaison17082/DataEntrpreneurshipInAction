@@ -1,0 +1,61 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Bối cảnh và cơ hội}
+
+Phòng khám chuyên khoa Tai Mũi Họng tư nhân là điểm đến quen thuộc của người dân Hà Nội mỗi khi trẻ viêm tai giữa, người lớn viêm mũi xoang hay viêm họng kéo dài. Phần lớn các cơ sở này có quy mô nhỏ: một đến ba ghế khám, một bác sĩ chủ kiêm quản lý, một máy nội soi phổ thông và một tủ thuốc phục vụ bệnh nhân ngay tại chỗ. Theo dữ liệu tổng hợp từ giấy phép hành nghề, Hà Nội có \textbf{275 cơ sở TMH đang hoạt động} trên tổng số 476 hồ sơ giấy phép \cite{S01}; giá một lần nội soi TMH phổ biến từ 200.000 đến 300.000 đồng \cite{S02}, còn ở khối bệnh viện tư nhân cao cấp có thể lên tới 405.000–1.040.000 đồng \cite{S03,S04}.
+
+Ba xu hướng làm cho thời điểm này phù hợp để khởi nghiệp trong ngách nói trên:
+\begin{itemize}
+\item \textbf{Áp lực số hóa bắt buộc.} Thông tư 26/2025/TT-BYT yêu cầu kê đơn thuốc điện tử, với lộ trình từ bệnh viện (trước 01/10/2025) đến các cơ sở khám chữa bệnh khác (trước 01/01/2026) \cite{S20,S21}. Nhiều phòng khám nhỏ vẫn dùng hồ sơ giấy hoặc phần mềm rời rạc \cite{S20}, nên đây là lúc họ buộc phải chọn công cụ số.
+\item \textbf{Ô nhiễm không khí kéo dài.} Nồng độ PM2.5 trung bình năm 2022 của Hà Nội cao gấp hơn 3,12 lần khuyến nghị của WHO \cite{S15}; các nghiên cứu chuỗi thời gian cho thấy PM2.5 tăng 10~µg/m³ liên quan tới tăng nhập viện do nhiễm khuẩn hô hấp trên ở độ trễ 0–3 ngày \cite{S16}. Với phòng khám TMH, điều này có nghĩa là các đợt đông bệnh nhân và tiêu thụ thuốc tăng đột ngột theo mùa và theo chất lượng không khí.
+\item \textbf{Dữ liệu và mô hình AI nội soi đã sẵn sàng.} Bộ dữ liệu ENTRep (Bệnh viện Thống Nhất, ACM Multimedia 2025) cung cấp 566 ảnh nội soi TMH tiếng Việt kèm mô tả song ngữ \cite{S11}; các mô hình nhận dạng ảnh nhỏ gọn chạy được trên máy tính phổ thông mà không cần GPU.
+\end{itemize}
+
+\section{Phân tích 5W1H}
+
+Nhóm dùng khung 5W1H (Chương 3 của học phần \cite{it5305e}) để định nghĩa bài toán trước khi nói tới công nghệ (Bảng~\ref{tab:5w1h}).
+
+\begin{table}[H]
+\centering\small
+\caption{Phân tích 5W1H cho bài toán của \SF}\label{tab:5w1h}
+\begin{tabularx}{\textwidth}{@{}L{2.4cm}Y@{}}
+\toprule
+\textbf{Câu hỏi} & \textbf{Trả lời}\\\midrule
+\textbf{Who} – Ai gặp vấn đề? & Bác sĩ chủ phòng khám TMH 1–3 ghế (người mua, người dùng chính); điều dưỡng/thu ngân kiêm thủ kho; phụ huynh bệnh nhi và bệnh nhân tái khám (người hưởng lợi gián tiếp).\\
+\textbf{What} – Vấn đề gì? & (1) Làm phiếu nội soi thủ công 3–5 phút/ca; (2) dữ liệu tái khám đứt gãy do phiếu giấy và ảnh in mờ; (3) tủ thuốc quản lý bằng sổ/Excel, sai tồn kho, thuốc cận hạn, thiếu thuốc mùa cao điểm.\\
+\textbf{When} – Khi nào nặng nhất? & Giờ cao điểm tối và cuối tuần, đợt giao mùa và các tuần ô nhiễm không khí; tháng 11 đến tháng 4.\\
+\textbf{Where} – Ở đâu? & Phòng khám tư nhân, phòng khám ngoài giờ tại các phường, xã của Hà Nội theo mô hình chính quyền 2 cấp (126 đơn vị cấp xã) \cite{S06}.\\
+\textbf{Why} – Vì sao chưa được giải quyết? & Phần mềm quản lý phòng khám hiện có không chuyên nội soi TMH; phần mềm đi kèm máy nội soi chỉ chụp và in, gắn với một hãng; chưa công cụ nào gắn tồn kho với dự báo theo môi trường.\\
+\textbf{How} – Giải quyết thế nào? & Phần mềm SaaS không phụ thuộc hãng máy: lấy ảnh qua thư mục theo dõi hoặc capture card, AI lọc ảnh và gợi ý bản nháp để bác sĩ duyệt, kê đơn gắn tồn kho FEFO, dự báo nhu cầu 7 ngày theo lịch và PM2.5.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Tầm nhìn, sứ mệnh và giá trị cốt lõi}
+
+\textbf{Tầm nhìn.} Trở thành “trợ lý vận hành” mặc định của các phòng khám chuyên khoa có nội soi tại Việt Nam, bắt đầu từ Tai Mũi Họng.
+
+\textbf{Sứ mệnh.} Trả lại cho bác sĩ phòng khám nhỏ thời gian dành cho bệnh nhân, bằng cách tự động hóa phần việc hành chính quanh ca nội soi và tủ thuốc.
+
+\textbf{Giá trị cốt lõi.} \emph{Bác sĩ quyết định} (Human-in-the-loop): AI chỉ đưa ra bản nháp, không đưa ra kết luận chẩn đoán. \emph{Không phụ thuộc phần cứng}: dùng được với máy nội soi phòng khám đang có. \emph{Dữ liệu trung thực}: mọi con số công bố có nguồn hoặc ghi rõ là giả định, mô phỏng.
+
+\section{Phương pháp thực hiện}
+
+Dự án áp dụng ba phương pháp của học phần:
+\begin{itemize}
+\item \textbf{Lean Startup} \cite{ries2011lean}: vòng Xây dựng – Đo lường – Học hỏi với MVP nhỏ nhất. Trong giai đoạn đồ án, “xây dựng” là prototype và web demo; “đo lường” là các thực nghiệm dữ liệu; “học hỏi” được ghi lại dưới dạng What – So what – Now what ở Chương~\ref{ch:thucnghiem}.
+\item \textbf{Customer Development và Design Thinking} \cite{blank2013startup}: thấu cảm qua hai persona, định nghĩa nỗi đau, phác thảo giải pháp, kiểm chứng bằng Test Card kiểu Concierge và Wizard of Oz.
+\item \textbf{Tư duy dựa trên dữ liệu} (data-informed): dữ liệu là căn cứ chính nhưng quyết định vẫn kết hợp hiểu biết chuyên môn của bác sĩ cố vấn, đúng với bối cảnh y tế nơi tương quan chưa phải nhân quả \cite{croll2013lean}.
+\end{itemize}
+
+\section{Phạm vi và nguyên tắc minh bạch dữ liệu}
+
+Đây là dự án tiền khởi nghiệp: nhóm chưa vận hành thương mại và chưa lắp đặt tại phòng khám thật. Báo cáo phân biệt rõ ba loại dữ liệu:
+\begin{enumerate}
+\item \textbf{Dữ liệu công khai, thật}: chất lượng không khí và thời tiết Hà Nội \NSimDays{} ngày (01/2023–12/2026) từ Open-Meteo \cite{S19}; giá dịch vụ, giá thuốc; số cơ sở TMH; ảnh nội soi ENTRep và bộ ảnh nội soi tai 5 lớp \cite{S11,S13}.
+\item \textbf{Dữ liệu mô phỏng có hiệu chỉnh} \SIM: lượt khám, đơn thuốc, lô thuốc của một phòng khám 2 ghế, sinh từ các tham số lấy theo tài liệu và giả định (Phụ lục~\ref{ch:giadinh}).
+\item \textbf{Giả định kinh doanh}: giá bán, chi phí, tỷ lệ rời bỏ, kế hoạch tài chính, được ghi rõ là giả định và gắn với kế hoạch kiểm chứng.
+\end{enumerate}
+Mọi con số trong báo cáo được sinh tự động từ một nguồn duy nhất (\code{experiment_results.json}) để bản tiếng Việt và tiếng Anh luôn khớp nhau.
+\end{document}

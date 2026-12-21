@@ -1,0 +1,87 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Lean Canvas}
+
+The Lean Canvas \cite{maurya2012running} summarizes the business model on one page (Figure~\ref{fig:leancanvas}). Boxes are filled in order of risk: problem and customer segment first, solution later.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, x=1cm, y=1cm]
+\tikzset{cell/.style={draw=sfdark, fill=sfcream, anchor=north west, inner sep=3pt, align=left}}
+\def\LCw{3.0}\def\LCH{6.4}\def\LCh{3.2}
+\node[cell, text width=\LCw cm-6pt, minimum height=\LCH cm] at (0,0) {\textbf{1. Problem}\\– 3–5 minutes of paperwork per endoscopy\\– Broken image and report history across visits\\– Notebook/Excel cabinet: wrong stock, near-expiry, stock-outs in pollution season\\[2pt]\textbf{Existing alternatives:} endoscope software, Excel, Zalo, general clinic software};
+\node[cell, text width=\LCw cm-6pt, minimum height=\LCh cm] at (\LCw,0) {\textbf{4. Solution}\\– Blur filtering, one-tap draft report\\– Prescribing linked to FEFO stock\\– 7-day forecast from PM2.5};
+\node[cell, text width=\LCw cm-6pt, minimum height=\LCh cm] at (\LCw,-\LCh) {\textbf{8. Key metrics}\\– OMTM: approved reports per week per clinic\\– 7-day activation rate\\– On-time follow-up rate};
+\node[cell, text width=\LCw cm-6pt, minimum height=\LCH cm] at (2*\LCw,0) {\textbf{3. Unique value proposition}\\“More time to examine, less paperwork – a drug cabinet that knows what to restock before the pollution season.”\\[2pt]Works with the endoscope you already own; the doctor always decides.\\[2pt]\textbf{High-level concept:} “An operations assistant for endoscopy clinics”};
+\node[cell, text width=\LCw cm-6pt, minimum height=\LCh cm] at (3*\LCw,0) {\textbf{9. Unfair advantage}\\– Vietnamese ENT terminology library\\– Environment-driven forecasting models\\– Relationship with advisory doctor};
+\node[cell, text width=\LCw cm-6pt, minimum height=\LCh cm] at (3*\LCw,-\LCh) {\textbf{5. Channels}\\– Direct sales, on-site demos\\– Endoscope distributors\\– ENT doctor groups, referrals};
+\node[cell, text width=\LCw cm-6pt, minimum height=\LCH cm] at (4*\LCw,0) {\textbf{2. Customer segments}\\– Private ENT clinics with 1–3 chairs in Hanoi (\NSamHanoi{} facilities)\\– After-hours clinics\\[2pt]\textbf{Early adopters:} younger doctors with an endoscope who are moving to e-prescriptions};
+\node[cell, text width=2.5*\LCw cm-6pt, minimum height=1.9cm] at (0,-\LCH) {\textbf{7. Cost structure}\\– Product and AI staff; advisory doctor\\– Cloud, Zalo OA; personal-data compliance\\– Medical-device declaration for phase 2; CAC \NCac{} million VND per clinic};
+\node[cell, text width=2.5*\LCw cm-6pt, minimum height=1.9cm] at (2.5*\LCw,-\LCH) {\textbf{6. Revenue streams}\\– Monthly subscription: Basic \NPriceBasic{}k, Advanced \NPriceAdv{}k VND\\– Setup fee 2 million VND (incl. capture card)\\– ARPA \NArpa{}k VND/month; gross margin \NGmPct\%};
+\end{tikzpicture}}
+\caption{Lean Canvas of \SF{} (numbers show the order in which boxes were filled)}\label{fig:leancanvas}
+\end{figure}
+
+\section{Plans and pricing}
+
+\SF{} follows a B2B SaaS model with a monthly subscription per clinic (Table~\ref{tab:goi}). Prices are anchored on two references: (i) management software for small businesses in Vietnam commonly costs 399,000–999,000 VND/month plus a 1–3 million VND setup fee \cite{S23}; (ii) the value \SF{} creates for the clinic (Section~\ref{sec:giatri}). The pricing method is \emph{value-based}: the price is a small share of the value created, making the purchase decision easy.
+
+\begin{table}[H]
+\centering\small
+\caption{Service plans \gd}\label{tab:goi}
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}YY@{}}
+\toprule
+ & \textbf{Basic – \NPriceBasic{} thousand VND/month} & \textbf{Advanced – \NPriceAdv{} thousand VND/month}\\\midrule
+Endoscopy & Images from any brand, blur filtering, one-tap draft report, follow-up comparison & Same as Basic\\
+Drug cabinet & – & Prescribing linked to FEFO stock, duplicate-ingredient and expiry alerts, invoice intake\\
+Forecasting & – & 7-day visit and drug-demand forecasts, reorder suggestions\\
+Patients & – & Follow-up reminders via Zalo OA with before–after images\\
+Setup fee & \multicolumn{2}{>{\raggedright\arraybackslash}p{10.5cm}}{2 million VND one-off, including a UVC capture card and on-site onboarding}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The team assumes that 50\% of customers choose the Advanced plan, giving an average revenue of \NArpa{} thousand VND per clinic per month. The launch strategy offers the Basic plan free for the first 30 days to lower the trial barrier (see PLG in Chapter~\ref{ch:tangtruong}).
+
+\section{Value created for the clinic}\label{sec:giatri}
+
+\begin{table}[H]
+\centering\small
+\caption{Estimated monthly value for a 2-chair clinic}\label{tab:giatri}
+\begin{tabularx}{\textwidth}{@{}YL{3.2cm}L{3.4cm}@{}}
+\toprule
+\textbf{Source of value} & \textbf{Value/month} & \textbf{Basis}\\\midrule
+Doctor time: \NScopesDay{} endoscopies/day × 2.5 minutes saved × 26 days = \NHoursSaved{} hours & \NTimeValue{} million VND & Simulation; 2.5 minutes and 300,000 VND/hour are assumptions\\
+Inventory capital freed \NCapitalFreed{} million VND × 20\%/year & \NHoldingValue{} thousand VND & Backtest \SIM\\
+\textbf{Total (base)} & \textbf{\NValueBase{} million VND} & \\
+Expired stock avoided (only with bulk buying and short-dated lots) & up to \NExpiryUpperMonth{} million VND & Stress scenario, upper bound\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+With a base value of \NValueBase{} million VND/month, the Advanced price is only \NPriceShare\% of the value created; the clinic gets back about \NRoiAdv{} times what it pays (Basic plan: \NRoiBasic{} times, counting time only). The largest component is the doctor's time – also the assumption that must be validated first, through the Concierge Test Card (Chapter~\ref{ch:tangtruong}).
+
+\section{Unit economics}
+
+\begin{table}[H]
+\centering\small
+\caption{Unit economics per clinic \gd}\label{tab:unit}
+\begin{tabularx}{\textwidth}{@{}YL{5.2cm}@{}}
+\toprule
+\textbf{Metric} & \textbf{Value}\\\midrule
+Average revenue per clinic per month (ARPA) & \NArpa{} thousand VND\\
+Cost to serve per month (cloud, image storage, Zalo OA, support) & 150 thousand VND\\
+Gross profit per month (gross margin) & \NGmMonth{} thousand VND (\NGmPct\%)\\
+Churn & 2\%/month → lifetime \NLifeMonths{} months\\
+Customer lifetime value (LTV = gross profit × lifetime) & \NLtv{} million VND\\
+Customer acquisition cost (CAC) & \NCac{} million VND (\NCacNet{} million net of setup fee)\\
+LTV/CAC & \NLtvCac{}×\\
+CAC payback & \NPayback{} months\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+LTV/CAC is far above the 3× benchmark, but the team treats it as a \emph{hypothesis}: 2\% monthly churn and a 3 million VND CAC have not been measured. Two main risks: real CAC may be much higher if clinics need several visits; churn may be high in the first 3 months if doctors do not form the habit of approving reports. The metrics to watch most closely are therefore activation and cohort retention.
+\end{document}

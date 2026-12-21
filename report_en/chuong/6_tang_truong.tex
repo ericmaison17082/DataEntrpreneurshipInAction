@@ -1,0 +1,138 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Six-stage customer journey}
+
+Table~\ref{tab:journey} describes the owner-doctor's journey from first hearing about \SF{} to recommending it to colleagues, with friction points and how to reduce them.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Customer journey map of the owner-doctor}\label{tab:journey}
+\begin{tabularx}{\textwidth}{@{}L{1.9cm}YYY@{}}
+\toprule
+\textbf{Stage} & \textbf{Actions, touchpoints} & \textbf{Friction} & \textbf{How to reduce it}\\\midrule
+1. Awareness & Hears from colleagues, ENT doctor groups, endoscope distributors, news on e-prescriptions & Does not believe software “understands” ENT & 60-second video filmed at a pilot clinic; time-saving figures\\
+2. Consideration & Sees a demo on his own images; asks about price and security & Worried about data leaks, fears having to change devices & On-site demo with a capture card; commitment that data use pseudonymous IDs and the clinic holds the key\\
+3. Trial & Signs up for the free 30-day Basic plan, 30-minute setup & Entering drug catalogue and protocols takes time & Ready-made ENT protocol templates; stock intake from invoices via OCR\\
+4. Activation & Approves the first endoscopy report with one tap (\emph{aha moment}) & Drafts not right, too many edits & Phrase library that learns from the doctor's own choices\\
+5. Regular use, retention & Approves reports daily, prescribes with stock deduction, checks reorder suggestions on Sundays & Forgets to use it when busy & Weekly “you saved X hours” report; Zalo reminders\\
+6. Referral & Refers colleagues, shares before–after images with parents & No incentive & One free month for both sides; clinic-branded before–after images\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Product-led growth (PLG)}
+
+\textbf{Activation and time to value.} The activation event is defined as \emph{a clinic with at least 10 endoscopy reports approved by the doctor within the first 7 days}. The target time to value is under one day: the doctor installs in the morning and approves the first report in the evening session. The endoscopy module is therefore the “front door” (Basic plan), while the cabinet and forecasting are upgrades once the habit exists.
+
+\textbf{Growth loop.} Each time the doctor approves a report, the parent receives before–after images via the clinic-branded Zalo OA → the parent returns for follow-up and shares in parent groups → the clinic gains patients and sees the value → the doctor recommends \SF{} to colleagues. The loop increases clinic retention and creates an almost free acquisition channel.
+
+\section{Metric tree, OMTM and guardrail metrics}
+
+The \textbf{One Metric That Matters (OMTM)} \cite{croll2013lean} during the pilot is the \textbf{number of endoscopy reports approved by the doctor per week per active clinic}. It directly measures real use in daily work, leads to time saved and is a precondition for retention. Figure~\ref{fig:metrictree} breaks the North Star metric down into input metrics the team can influence.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[font=\footnotesize, level distance=2.0cm,
+  every node/.style={draw=sfdark, rounded corners=2pt, fill=sfcream, align=center, text width=2.5cm, minimum height=0.8cm},
+  level 1/.style={sibling distance=6.0cm}, level 2/.style={sibling distance=2.95cm},
+  edge from parent/.style={draw=sfdark, -{Stealth[length=1.6mm]}}]
+\node[fill=sfblue!40, text width=4.6cm] {\textbf{North Star:} doctor hours saved per month across all customers}
+  child {node {Active clinics}
+     child {node {New clinics (trial → paid)}}
+     child {node {Cohort retention}}}
+  child {node[fill=sfblue!20] {\textbf{OMTM:} approved reports/week/clinic}
+     child {node {Endoscopies per day}}
+     child {node {\% cases using the draft}}}
+  child {node {Minutes saved per report}
+     child {node {\% drafts approved unedited}}
+     child {node {Blurry images correctly filtered}}};
+\end{tikzpicture}}
+\caption{Metric tree of \SF}\label{fig:metrictree}
+\end{figure}
+
+\textbf{Guardrail metrics} – must not deteriorate while optimizing the OMTM: (1) the rate at which doctors edit drafts (a sharp drop may mean “rubber-stamping”, a risk of errors); (2) zero security incidents or unauthorized access; (3) prescription fill rate no lower than before; (4) patient waiting time does not increase.
+
+\textbf{Actionable versus vanity metrics.} Table~\ref{tab:vanity} separates the metrics the team will report from those that create illusions.
+
+\begin{table}[H]
+\centering\small
+\caption{Actionable versus vanity metrics}\label{tab:vanity}
+\begin{tabularx}{\textwidth}{@{}YY@{}}
+\toprule
+\textbf{Vanity metrics – not used for decisions} & \textbf{Actionable metrics – used for decisions}\\\midrule
+Total app downloads, trial sign-ups & Share of clinics activated in the first 7 days\\
+Total images uploaded & Approved reports per week per clinic (OMTM)\\
+Fanpage and Zalo OA followers & On-time follow-up rate after reminders\\
+“AI accuracy” on a randomly split dataset & Accuracy on a patient-level split, \% drafts approved unedited\\
+Total value of drugs managed & Annual expired-stock value and stock-out days versus before\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{A/B test design}
+
+With a few dozen clinics in the first year, an A/B test \emph{at clinic level} lacks sample size. The team runs the experiment at \textbf{patient level}, where there are hundreds of follow-up visits per month:
+\begin{itemize}
+\item \textbf{Hypothesis:} Zalo OA follow-up reminders that include before–after endoscopy images increase the share of patients returning on time compared with plain text messages.
+\item \textbf{Primary metric:} on-time follow-up rate (±2 days). Expected increase from \NAbBase\% to \NAbTarget\% \gd.
+\item \textbf{Sample size:} two-sided test of two proportions, $\alpha=0.05$, power 80\%:
+\[n=\frac{\left(z_{1-\alpha/2}\sqrt{2\bar p(1-\bar p)}+z_{1-\beta}\sqrt{p_1(1-p_1)+p_2(1-p_2)}\right)^2}{(p_2-p_1)^2}\]
+giving $n=$ \NAbN{} patients per arm (\NAbNTotal{} in total). With about 8–10 follow-up appointments per day in a 2-chair clinic (simulated follow-up share 25\%), 2 pilot clinics need about 7 weeks and 3 clinics about 5 weeks to reach the sample size.
+\item \textbf{Randomization:} by pseudonymous patient ID; each patient stays in one arm for the whole experiment.
+\item \textbf{Guardrails:} rate of patients blocking the Zalo OA, negative feedback, privacy complaints. Patients must consent to receiving images on Zalo (Law 91/2025/QH15).
+\end{itemize}
+
+\section{Test Cards to validate assumptions}
+
+Test Cards (Chapter 2 of the course) force the team to write down the hypothesis, the test, the metric and the decision threshold \emph{before} testing.
+
+\begin{table}[H]
+\centering\small
+\caption{Test Card 1 – Concierge: time spent on reports}\label{tab:testcard1}
+\begin{tabularx}{\textwidth}{@{}L{3.1cm}Y@{}}
+\toprule
+\textbf{Hypothesis} & Doctors in small clinics spend ≥3 minutes of paperwork per endoscopy and will pay to cut it by at least half.\\
+\textbf{Test (Concierge)} & For 2 weeks, a team member sits in 2 clinics and \emph{manually} picks sharp images and writes draft descriptions from the phrase library; the doctor only approves. Time 100 cases before/after.\\
+\textbf{Metrics} & Paperwork minutes per case before and after; \% drafts approved with minor edits; willingness to pay (asked at price points).\\
+\textbf{Success threshold} & ≥2 minutes saved per case, ≥60\% drafts need only minor edits, at least 1 of 2 doctors agrees to pay ≥\NPriceBasic{} thousand VND/month.\\
+\textbf{If it fails} & Narrow to “image filtering + follow-up comparison”, or shift the focus to the drug cabinet.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Test Card 2 – Wizard of Oz: forecast-based reorder suggestions}\label{tab:testcard2}
+\begin{tabularx}{\textwidth}{@{}L{3.1cm}Y@{}}
+\toprule
+\textbf{Hypothesis} & Clinics let drugs expire or run out often enough to care about reorder suggestions; forecast-based suggestions reduce inventory capital without more stock-outs.\\
+\textbf{Test (Wizard of Oz)} & Each Sunday evening the clinic receives a “reorder suggestion report” on Zalo that looks system-generated; in fact the team computes it in a spreadsheet from dispensing records photographed by the clinic. Run for 8 weeks; also collect 6–12 months of past invoices.\\
+\textbf{Metrics} & Annual expired-stock value (historical data); \% suggestions followed; number of stock-outs; average inventory.\\
+\textbf{Success threshold} & Annual write-offs or inventory capital that can be avoided exceed the annual Advanced price (\NPriceAdv{} thousand × 12); ≥50\% of suggestions followed.\\
+\textbf{If it fails} & Remove forecasting from the paid plan; keep FEFO and expiry alerts as basic features.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Go-to-market plan}
+
+Learning from earlier projects, the team rolls out in phases, each with clear acceptance criteria (Table~\ref{tab:gtm}).
+
+\begin{table}[H]
+\centering\small
+\caption{Go-to-market roadmap}\label{tab:gtm}
+\begin{tabularx}{\textwidth}{@{}L{2.6cm}L{2.2cm}YY@{}}
+\toprule
+\textbf{Phase} & \textbf{Timing} & \textbf{Activities} & \textbf{Acceptance criteria}\\\midrule
+0. Discovery & Months 1–2 & Interview 10–15 ENT doctors (Appendix~\ref{ch:phongvan}); 2 Test Cards & Test Card 1 threshold met\\
+1. Pilot & Months 3–6 & 2–3 clinics free of charge; A/B test on reminders & ≥70\% of clinics activated; OMTM ≥100 reports/week/clinic\\
+2. Hanoi launch & Months 7–12 & Direct sales, endoscope-distributor partnerships, referral programme & \NClinicsBaseOne{} paying clinics at end of year 1\\
+3. Expansion & Years 2–3 & Ho Chi Minh City; phase-2 features after medical-device declaration & \NClinicsBaseTwo{} and \NClinicsBaseThree{} clinics at end of years 2 and 3\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Channels.} (1) Direct sales: evening demos at clinics when the doctor is present; (2) endoscope distributors: a commission for each referred clinic, since they already have relationships and know the device setup; (3) the ENT doctor community and referrals from existing customers.
+\end{document}

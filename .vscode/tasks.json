@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "0. Kiểm tra môi trường", "type": "shell", "command": "${workspaceFolder}/.venv/Scripts/python.exe scripts/check_env.py" },
+    { "label": "1. Tải thời tiết + PM2.5 (Open-Meteo)", "type": "shell", "command": "${workspaceFolder}/.venv/Scripts/python.exe -m ent_copilot.collect.openmeteo" },
+    { "label": "2. Kiểm kê ảnh nội soi (manifest)", "type": "shell", "command": "${workspaceFolder}/.venv/Scripts/python.exe -m ent_copilot.data.build_manifest" }
+  ]
+}

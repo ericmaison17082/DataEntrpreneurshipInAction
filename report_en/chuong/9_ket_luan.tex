@@ -1,0 +1,21 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Achievements}
+
+This report builds a business plan for \SF{} – an endoscopy and drug-cabinet operations assistant for small ENT clinics – using the full toolkit of the course: 5W1H, two personas, the Lean Canvas, the customer journey and PLG, a metric tree, OMTM, actionable versus vanity metrics, an A/B test design with sample-size calculation, two Test Cards, bottom-up TAM/SAM/SOM, competitor analysis, unit economics, a three-scenario financial plan, the Ask, a team agreement, the 5C ethics framework and a risk matrix.
+
+On the data side, the team: audited two public endoscopy datasets and found that the 5-class set has only about \NOtoGroups{} original images, which makes group-based splitting mandatory; simulated a clinic on \NSimDays{} days of real environmental data; showed that calendar-based forecasting reduces error by \NFcGainVsNaive\% compared with current practice and that FEFO + forecasting reduces inventory capital by \NInvValueRed\%; and built a four-module web demo.
+
+\section{Key lessons}
+
+\begin{enumerate}
+\item \textbf{Honest data change the pitch.} Experiments showed that observed PM2.5 barely improves forecasts and peak weeks are hard to predict. Instead of promising “AI that predicts epidemics”, the team shifted the message to “good-enough automatic ordering that frees capital and time”.
+\item \textbf{Pains must be measured, not assumed.} Expired stock only appears in the bulk-buying scenario; time saved per case is the largest component of value but has not been measured. The two Test Cards target exactly these two assumptions.
+\item \textbf{A small niche needs a clear expansion path.} The market of small ENT clinics in Hanoi is only about \NSamHanoi{} facilities; the model is sustainable only with geographic and specialty expansion.
+\end{enumerate}
+
+\section{Future work}
+
+Short term: finish the computer-vision experiments; interview 10–15 doctors; run the Concierge Test Card at 2 clinics. Medium term: pilot with 2–3 clinics, A/B test follow-up reminders, replace simulated data with real data, add AQI forecasts to the model. Long term: declare the clinical-reference features as a medical device, expand to Ho Chi Minh City and to other specialties that use endoscopy.
+\end{document}

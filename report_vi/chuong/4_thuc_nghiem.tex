@@ -1,0 +1,131 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+Chương này trình bày các thực nghiệm dữ liệu dùng để kiểm chứng tính khả thi của ba phân hệ. Toàn bộ mã nguồn nằm trong thư mục \code{ENT_Copilot}; mọi chỉ số được ghi vào một tệp duy nhất \code{experiment_results.json} và đưa vào báo cáo bằng macro tự sinh.
+
+\section{Dữ liệu sử dụng}
+
+\begin{table}[H]
+\centering\small
+\caption{Các nguồn dữ liệu của thực nghiệm}\label{tab:dulieu}
+\begin{tabularx}{\textwidth}{@{}L{3.2cm}L{2.0cm}YL{2.1cm}@{}}
+\toprule
+\textbf{Bộ dữ liệu} & \textbf{Loại} & \textbf{Nội dung và phát hiện khi kiểm kê} & \textbf{Dùng cho}\\\midrule
+ENTRep \cite{S11} & Thật, công khai & \NEntImages{} ảnh nội soi TMH của \NEntPatients{} bệnh nhân, 7 vùng giải phẫu, mô tả tiếng Việt và tiếng Anh & Nhận vùng, thư viện thuật ngữ, so sánh tái khám\\
+Nội soi tai 5 lớp \cite{S13} & Thật, công khai & \NOtoImages{} ảnh nhưng chỉ khoảng \NOtoGroups{} ảnh gốc (phần còn lại là ảnh xoay/lật), \NOtoDup{} ảnh trùng hoàn toàn & Phân loại tham khảo và Grad-CAM (giai đoạn 2)\\
+Open-Meteo \cite{S19} & Thật, công khai & PM2.5, PM10, AQI, nhiệt độ, độ ẩm Hà Nội theo ngày, \NSimDays{} ngày (01/2023–12/2026), không thiếu ngày & Biến môi trường cho mô phỏng và dự báo\\
+Danh mục thuốc, giá & Thật, có nguồn & 30 hoạt chất TMH; \NSimSkus{} mã dùng trong tủ thuốc mô phỏng, \NSimSkusAssumed{} mã chưa có giá niêm yết (giá giả định) & Tủ thuốc, chi phí\\
+Phòng khám 2 ghế & \SIM & \NSimVisits{} lượt khám, \NSimRxLines{} dòng thuốc trong \NSimOpenDays{} ngày mở cửa & Dự báo, backtest tủ thuốc\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Một phát hiện quan trọng về chất lượng dữ liệu.} Khi băm ảnh theo cách bất biến với phép xoay và lật, bộ nội soi tai 5 lớp chỉ còn khoảng \NOtoGroups{} nhóm ảnh gốc. Nếu chia tập huấn luyện và kiểm tra ngẫu nhiên theo ảnh, các bản xoay của cùng một ảnh sẽ nằm ở cả hai tập và độ chính xác sẽ bị thổi phồng. Vì vậy mọi thực nghiệm thị giác máy tính chia tập theo \emph{nhóm ảnh gốc} (bộ 5 lớp) và theo \emph{bệnh nhân} (ENTRep).
+
+\section{Mô phỏng hoạt động phòng khám}
+
+Vì chưa có dữ liệu vận hành thật, nhóm mô phỏng một phòng khám 2 ghế trong \NSimDays{} ngày, với môi trường là dữ liệu thật. Số lượt khám mỗi ngày tuân theo phân phối nhị thức âm với kỳ vọng phụ thuộc tháng, cuối tuần, Tết, PM2.5 trung bình trễ 1–3 ngày (+4\% cho mỗi 10~µg/m³, trong khoảng 0,84\%–10\% của tài liệu \cite{S16}) và biến động nhiệt độ khi giao mùa. Mỗi lượt khám được gán bệnh lý, nội soi hay không, người lớn hay trẻ em, rồi sinh đơn thuốc theo 7 phác đồ mẫu. Kết quả: trung bình \NSimVisitsDay{} lượt/ngày mở cửa (phân vị 95\% là \NSimVisitsPNinetyFive{}), tỷ lệ trẻ em \NSimChildShare\%, tương quan giữa lượt khám và PM2.5 là \NSimCorrPM{} (Hình~\ref{fig:sim}). Toàn bộ tham số ở Phụ lục~\ref{ch:giadinh}; phác đồ mẫu cần bác sĩ cố vấn duyệt.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{sim_check.png}
+\caption{Kiểm tra dữ liệu mô phỏng: lượt khám và PM2.5, mùa vụ, cơ cấu bệnh theo mức PM2.5 \SIM}\label{fig:sim}
+\end{figure}
+
+\section{Thực nghiệm thị giác máy tính}
+
+Phân hệ nội soi có bốn bài toán, được thiết kế để chạy trên CPU:
+\begin{enumerate}
+\item \textbf{Lọc ảnh mờ}: điểm độ nét (phương sai Laplace và năng lượng tần số cao); tạo tập ảnh mờ nhân tạo (mờ Gauss và mờ chuyển động) để chọn ngưỡng theo F1. Kết quả: F1 kiểm tra = \NCvBlurFOne.
+\item \textbf{Nhận vùng giải phẫu} trên ENTRep (7 lớp, chia theo bệnh nhân, \mbox{MobileNetV3} tinh chỉnh, \emph{không} lật ngang vì nhãn trái/phải): độ chính xác \NCvRegionAcc\%, macro-F1 \NCvRegionFOne.
+\item \textbf{Phân loại tình trạng tai 5 lớp và Grad-CAM} (giai đoạn 2, chia theo nhóm ảnh gốc): độ chính xác \NCvOtoAcc\%, macro-F1 \NCvOtoFOne.
+\item \textbf{Bản nháp mô tả bằng truy hồi}: tìm ảnh gần nhất cùng vùng trong ENTRep và ghép mô tả; Recall@5 = \NCvDraftRecallFive\%.
+\end{enumerate}
+Các ô “[chờ P3]” sẽ tự điền khi thành viên phụ trách chạy xong trên máy có kết nối mạng để tải trọng số mô hình. Trong web demo hiện tại, ngưỡng lọc mờ được chọn tạm trên ảnh ENTRep và bản làm mờ nhân tạo của chúng.
+
+\section{Dự báo lượt khám và nhu cầu thuốc}
+
+\textbf{Thiết kế.} Mỗi tối Chủ nhật dự báo 7 ngày tới (thứ Hai đến Chủ nhật). Kiểm chứng lùi (walk-forward) trên \NFcOrigins{} tuần cuối (21/12/2025–20/12/2026), mô hình được huấn luyện lại mỗi 4 tuần chỉ bằng dữ liệu đã quan sát. So sánh ba mô hình: \emph{Seasonal Naive} (lấy cùng thứ tuần trước), \emph{Ridge} và \emph{LightGBM}, mỗi mô hình với ba bộ đặc trưng: chỉ lịch; thêm PM2.5 đã quan sát tới ngày dự báo; thêm PM2.5 thật của ngày cần dự báo (cận trên, tương đương có dự báo AQI hoàn hảo). Vì dữ liệu là mô phỏng, nhóm biết kỳ vọng thật của mỗi ngày và tính được \emph{giới hạn lý thuyết}: sai số không thể giảm thêm do nhiễu ngẫu nhiên.
+
+\begin{table}[H]
+\centering\small
+\caption{Sai số dự báo lượt khám 1–7 ngày tới (MAE: lượt/ngày), ngày mở cửa \SIM}\label{tab:forecast}
+\begin{tabularx}{\textwidth}{@{}Ycc L{3.3cm}@{}}
+\toprule
+\textbf{Mô hình} & \textbf{MAE} & \textbf{MAPE (\%)} & \textbf{Ghi chú}\\\midrule
+Seasonal Naive & \NFcMaeNaive & \NFcMapeNaive & mốc so sánh\\
+Ridge – lịch & \textbf{\NFcMaeRidgeCal} & \textbf{\NFcMapeRidgeCal} & tốt nhất, triển khai được\\
+Ridge – lịch + PM2.5 đã quan sát & \NFcMaeRidgeObs & – & \\
+LightGBM – lịch & \NFcMaeLgbmCal & – & \\
+LightGBM – lịch + PM2.5 đã quan sát & \NFcMaeLgbmObs & \NFcMapeLgbmObs & \\
+LightGBM – + PM2.5 ngày đích (cận trên) & \NFcMaeLgbmOracle & \NFcMapeLgbmOracle & cần dự báo AQI\\
+Giới hạn lý thuyết (kỳ vọng thật) & \NFcMaeFloor & \NFcMapeFloor & chỉ có với dữ liệu mô phỏng\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{forecast_backtest.png}
+\caption{Lượt khám theo tuần và dự báo; sai số theo số ngày dự báo trước \SIM}\label{fig:forecast}
+\end{figure}
+
+Mô hình Ridge chỉ dùng lịch giảm \NFcGainVsNaive\% sai số so với Seasonal Naive và chỉ cách giới hạn lý thuyết \NFcGapFloor\%. Sai số ở $h=6,7$ cao hơn vì đó là thứ Bảy và Chủ nhật, ngày đông bệnh nhân hơn, không phải vì dự báo xa hơn. PM2.5 đã quan sát gần như không giúp (\NFcEnvGainLgbm\% với LightGBM); PM2.5 của chính ngày cần dự báo giúp giảm \NFcOracleGain\%. \textbf{Tuần cao điểm} (tổng tuần $\geq$ \NPeakThr{} lượt, \NPeakWeeks{}/\NPeakNWeeks{} tuần) khó báo trước: F1 tốt nhất là \NPeakFOneOracle, và ngay cả khi biết kỳ vọng thật cũng chỉ đạt \NPeakFOneMu{} – phần lớn chênh lệch giữa các tuần là ngẫu nhiên. Với nhu cầu thuốc, cách nhân dự báo lượt khám với tỷ lệ thuốc trên mỗi lượt khám (56 ngày gần nhất) cho sai số tuần \NDrugWapeTd\% so với \NDrugWapeNaive\% của cách lấy tuần trước.
+
+\section{Backtest tủ thuốc: thủ công so với FEFO và dự báo}
+
+\textbf{Thiết kế.} Mô phỏng 52 tuần × \NInvReps{} lần lặp với cùng nhu cầu, cùng tồn đầu kỳ và cùng nhà cung cấp (giao sau 1–3 ngày, lô giao tới còn 35–95\% hạn dùng). Ba cách quản lý:
+\begin{itemize}
+\item \textbf{Thủ công}: kiểm kho Chủ nhật, nhập bù lên mức cố định bằng 2 tuần tiêu thụ trung bình năm trước, lấy lô ngẫu nhiên không theo hạn – mô tả cách làm bằng sổ/Excel;
+\item \textbf{FEFO, định mức cố định}: như trên nhưng xuất lô hết hạn trước, để tách riêng lợi ích của FEFO;
+\item \textbf{FEFO + dự báo}: nhập bù lên mức dự báo 10 ngày cộng tồn an toàn $z\sigma$ ($z=1{,}65$), không tính lô sắp hết hạn vào tồn khả dụng.
+\end{itemize}
+Chi phí gồm giá trị thuốc hủy, chi phí giữ tồn 20\%/năm và lãi gộp mất khi thiếu thuốc \gd.
+
+\begin{table}[H]
+\centering\small
+\caption{Kết quả backtest tủ thuốc 52 tuần, trung bình \NInvReps{} lần lặp \SIM}\label{tab:inventory}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Chỉ số} & \textbf{Thủ công} & \textbf{FEFO + dự báo}\\\midrule
+Tỷ lệ đáp ứng đơn thuốc (\%) & \NInvManualFill & \NInvFcFill\\
+Số ngày thiếu ít nhất 1 mã & \NInvManualOut & \NInvFcOut\\
+Tồn kho bình quân (triệu đồng) & \NInvManualValue & \NInvFcValue\\
+Tổng chi phí/năm (triệu đồng) & \NInvManualCost & \NInvFcCost\\
+Thuốc hủy do hết hạn (triệu đồng) & \NInvManualExp & \NInvFcExp\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{inventory_tradeoff.png}
+\caption{Đường đánh đổi giữa tồn kho và mức phục vụ: thủ công theo số tuần dự trữ, FEFO + dự báo theo hệ số $z$ \SIM}\label{fig:tradeoff}
+\end{figure}
+
+FEFO + dự báo giảm \NInvValueRed\% vốn nằm trong tủ nhưng tỷ lệ đáp ứng thấp hơn một chút. So sánh công bằng hơn là ở \emph{cùng mức phục vụ} (Hình~\ref{fig:tradeoff}): đường của FEFO + dự báo luôn nằm bên trái, tồn kho thấp hơn \NInvEqLow–\NInvEqHigh\%. Với 10 mã thuốc bán nhanh và định mức 2 tuần, \textbf{không có thuốc hết hạn} ở cả hai cách. Nhóm chạy thêm một kịch bản căng thẳng: phòng khám mua theo đợt lớn \NStressCover{} tuần để lấy chiết khấu và nhận lô chỉ còn 10–50\% hạn dùng. Khi đó cách thủ công hủy \NStressManualExp{} triệu đồng thuốc mỗi năm, còn FEFO (kể cả với cùng định mức) không hủy (Hình~\ref{fig:inventorycmp}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{inventory_comparison.png}
+\caption{So sánh ba cách quản lý tủ thuốc ở kịch bản cơ sở và kịch bản căng thẳng \SIM}\label{fig:inventorycmp}
+\end{figure}
+
+\section{What – So what – Now what}
+
+\begin{table}[H]
+\centering\small
+\caption{Rút ra từ thực nghiệm theo khung What – So what – Now what}\label{tab:wsn}
+\begin{tabularx}{\textwidth}{@{}L{1.6cm}Y@{}}
+\toprule
+\textbf{What} & Dự báo theo lịch đã gần giới hạn lý thuyết; PM2.5 đã quan sát không thêm thông tin, PM2.5 ngày đích thêm \NFcOracleGain\%. Tuần cao điểm phần lớn là ngẫu nhiên. FEFO + dự báo giảm vốn tồn kho; thuốc hủy chỉ xuất hiện khi mua đợt lớn và nhận lô ngắn hạn.\\\midrule
+\textbf{So what} & (1) Giá trị của phân hệ dự báo nằm ở việc “đặt hàng đủ tốt và tự động”, không phải “AI dự báo chính xác tuần dịch”; pitch không hứa điều đó. (2) Muốn tận dụng PM2.5 phải lấy \emph{dự báo} AQI 5–7 ngày, không phải số đo hôm nay. (3) Nỗi đau thuốc hết hạn phụ thuộc vào cách mua và hạn còn lại khi nhận hàng – đây là các giả định phải kiểm chứng. (4) Kết quả môi trường một phần là hệ quả của giả định +4\%/10~µg/m³ trong mô phỏng.\\\midrule
+\textbf{Now what} & Test Card tủ thuốc: thu 6–12 tháng hóa đơn nhập và sổ xuất của 2–3 phòng khám để đo chu kỳ mua, hạn còn lại khi nhận, giá trị thuốc hủy/năm. Lấy dự báo AQI của Open-Meteo vào mô hình. Bổ sung thuốc bán chậm khi có dữ liệu thật. Cho chủ phòng khám tự chọn mức $z$.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Hạn chế}
+
+Dữ liệu vận hành là mô phỏng; hiệu ứng PM2.5, cơ cấu bệnh và phác đồ là giả định. PM2.5 là dữ liệu mô hình CAMS độ phân giải khoảng 40~km, không phải số đo trạm, nên ít biến động hơn thực tế. Tủ thuốc mô phỏng chỉ có 10 mã bán nhanh, chưa mô hình hóa chiết khấu của nhà phân phối, đổi trả hàng cận hạn và sai lệch sổ sách thủ công. Bộ ảnh tai 5 lớp là dữ liệu nước ngoài, một thiết bị, chưa kiểm định lâm sàng tại Việt Nam.
+\end{document}

@@ -1,0 +1,30 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.terminal.activateEnvironment": true,
+  "terminal.integrated.env.windows": { "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8" },
+  "files.encoding": "utf8",
+  "files.exclude": { "**/__pycache__": true },
+
+  // LaTeX Workshop (Ctrl+Alt+B): luôn build main.tex của report_vi / report_en,
+  // dùng pdflatex + bibtex của MiKTeX (latexmk của MiKTeX cần Perl nên không dùng).
+  "latex-workshop.latex.rootFile.useSubFile": false,
+  "latex-workshop.latex.rootFile.doNotPrompt": true,
+  "latex-workshop.latex.outDir": "%DIR%",
+  "latex-workshop.latex.tools": [
+    {
+      "name": "pdflatex",
+      "command": "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/miktex/bin/x64/pdflatex.exe",
+      "args": ["-synctex=1", "-interaction=nonstopmode", "-file-line-error", "%DOCFILE%"]
+    },
+    {
+      "name": "bibtex",
+      "command": "C:/Users/Lenovo/AppData/Local/Programs/MiKTeX/miktex/bin/x64/bibtex.exe",
+      "args": ["%DOCFILE%"]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    { "name": "pdflatex → bibtex → pdflatex ×2", "tools": ["pdflatex", "bibtex", "pdflatex", "pdflatex"] },
+    { "name": "pdflatex (nhanh, 1 lượt)", "tools": ["pdflatex"] }
+  ],
+  "latex-workshop.latex.recipe.default": "first"
+}

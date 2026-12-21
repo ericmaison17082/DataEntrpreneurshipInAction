@@ -1,0 +1,9 @@
+metric,value_low,value_high,unit,geography,source_id,status,note
+so_co_so_TMH_dang_hoat_dong,275,275,cơ sở,Hà Nội,S01,cần đối chiếu,"Gồm phòng khám chuyên khoa TMH và phòng khám liên chuyên khoa có TMH"
+so_ho_so_giay_phep_TMH,476,476,hồ sơ,Hà Nội,S01,cần đối chiếu,"Bao gồm cơ sở đã ngưng hoạt động"
+gia_noi_soi_TMH_pho_bien,200000,300000,VND/lần,Toàn quốc,S02,đã xác minh,
+gia_kham_TMH_benh_vien,150000,300000,VND/lần,TP.HCM,S05,đã xác minh,
+gia_noi_soi_TMH_benh_vien,200000,350000,VND/lần,TP.HCM,S05,đã xác minh,
+gia_kham_TMH_kem_noi_soi_cao_cap,405000,1040000,VND/lần,Vinmec (Tuyên Quang - Hải Phòng),S03;S04,đã xác minh,
+ty_le_phong_kham_nho_1_3_ghe,,,%,Hà Nội,,cần khảo sát,"Giả định ban đầu 70% - kiểm chứng bằng phỏng vấn/khảo sát"
+luot_kham_ngay_phong_kham_nho,,,lượt/ngày,Hà Nội,,cần khảo sát,"Giả định 25-45 lượt/ngày mùa thường; dùng hiệu chỉnh mô phỏng Phase 2"

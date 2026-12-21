@@ -1,0 +1,11 @@
+drug_id,active_ingredient,brand_example,group_vi,group_en,pack,price_per,price_assumed,unit_price_vnd,shelf_life_months,lead_time_min,lead_time_max,simulated
+D02,Amoxicillin + Acid clavulanic,Klamentin 625 (DHG),Kháng sinh,Antibiotic,Hộp 3 vỉ x 4 viên,hộp,False,66300.0,24,1,3,True
+D03,Amoxicillin + Acid clavulanic,Augmentin 500/62.5 (GSK),Kháng sinh,Antibiotic,Hộp 12 gói,hộp,False,227000.0,18,1,3,True
+D10,Fluticasone furoate,Avamys (GSK),Corticoid xịt mũi,Nasal corticosteroid,Chai 120 liều,chai,False,245000.0,24,1,3,True
+D14,Desloratadine,Aerius 5mg (Organon),Kháng histamin,Antihistamine,Hộp 1 vỉ x 10 viên,hộp,False,100000.0,24,1,3,True
+D15,Desloratadine,Aerius siro (Organon),Kháng histamin,Antihistamine,Chai 60ml,chai,False,96000.0,24,1,3,True
+D20,Natri clorid 0.9% / nước biển sâu,Xisat,Rửa mũi,Saline irrigation,,,True,60000.0,36,1,3,True
+D22,Acetylcysteine,Acemuc,Long đờm,Mucolytic,,,True,45000.0,24,1,3,True
+D25,Paracetamol,Efferalgan / Panadol,Giảm đau hạ sốt,Analgesic,,,True,30000.0,24,1,3,True
+D28,Ofloxacin,,Kháng sinh nhỏ tai,Otic antibiotic,,,True,50000.0,24,1,3,True
+D29,Esomeprazole,Nexium,Ức chế bơm proton,PPI,,,True,200000.0,24,1,3,True

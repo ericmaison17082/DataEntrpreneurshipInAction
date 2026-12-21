@@ -1,0 +1,64 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Key assumptions}
+
+The 3-year financial plan is computed by a monthly model (\code{business/financials.py}) from the assumptions in Appendix~\ref{ch:giadinh}. Key assumptions: Basic at \NPriceBasic{} and Advanced at \NPriceAdv{} thousand VND/month, 50\% of customers on Advanced, a 2 million VND setup fee (capture card cost 900 thousand VND), cost to serve of 150 thousand VND per clinic per month, 2\% monthly churn, CAC of \NCac{} million VND. In year 1 the four founders work part-time on a stipend; year 2 has 3 full-time staff; year 3 has 4 plus 1 customer-support person. Year 2 budgets 150 million VND for the medical-device declaration of the phase-2 features.
+
+The three scenarios differ in customer acquisition speed (paying clinics at year end): \emph{conservative} \NClinicsConsOne{} / \NClinicsConsTwo{} / \NClinicsConsThree; \emph{base} \NClinicsBaseOne{} / \NClinicsBaseTwo{} / \NClinicsBaseThree; \emph{optimistic} \NClinicsOptOne{} / \NClinicsOptTwo{} / \NClinicsOptThree.
+
+\section{Projected results}
+
+\begin{table}[H]
+\centering\small
+\caption{Revenue, operating expenses and EBITDA by scenario (million VND) \gd}\label{tab:taichinh}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Scenario} & \textbf{Item} & \textbf{Year 1} & \textbf{Year 2} & \textbf{Year 3}\\\midrule
+\multirow{4}{*}{Conservative} & Clinics at year end & \NClinicsConsOne & \NClinicsConsTwo & \NClinicsConsThree\\
+ & Revenue & \NRevConsOne & \NRevConsTwo & \NRevConsThree\\
+ & Opex incl. CAC & \NOpexConsOne & \NOpexConsTwo & \NOpexConsThree\\
+ & EBITDA & \NEbitdaConsOne & \NEbitdaConsTwo & \NEbitdaConsThree\\\midrule
+\multirow{4}{*}{\textbf{Base}} & Clinics at year end & \NClinicsBaseOne & \NClinicsBaseTwo & \NClinicsBaseThree\\
+ & Revenue & \NRevBaseOne & \NRevBaseTwo & \NRevBaseThree\\
+ & Opex incl. CAC & \NOpexBaseOne & \NOpexBaseTwo & \NOpexBaseThree\\
+ & EBITDA & \NEbitdaBaseOne & \NEbitdaBaseTwo & \NEbitdaBaseThree\\\midrule
+\multirow{4}{*}{Optimistic} & Clinics at year end & \NClinicsOptOne & \NClinicsOptTwo & \NClinicsOptThree\\
+ & Revenue & \NRevOptOne & \NRevOptTwo & \NRevOptThree\\
+ & Opex incl. CAC & \NOpexOptOne & \NOpexOptTwo & \NOpexOptThree\\
+ & EBITDA & \NEbitdaOptOne & \NEbitdaOptTwo & \NEbitdaOptThree\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{financials.png}
+\caption{3-year revenue and EBITDA in three scenarios \gd}\label{fig:taichinh}
+\end{figure}
+
+\textbf{Interpretation.} The product's gross margin is high (\NGmBaseThree\% in year 3 of the base scenario) but the niche is small, so EBITDA is negative in all three years of the conservative and base scenarios. The base scenario reaches monthly operating break-even in month \NBreakevenBase{}; the optimistic scenario in month \NBreakevenOpt{}, with positive EBITDA in year 3. Year 2 has the largest loss because of full-time hiring and the medical-device declaration. This confirms the conclusion of Chapter~\ref{ch:thitruong}: \SF{} is only sustainable by expanding beyond Hanoi and beyond ENT; Hanoi is where the model is proven.
+
+\textbf{Sensitivity.} The two most influential variables are acquisition speed and churn. If churn doubles (4\%/month), LTV halves but LTV/CAC stays above 3×; if CAC triples (9 million VND), CAC payback stays under one year. The bigger risk is \emph{not enough clinics adopting}, so every large expense is tied to pilot milestones.
+
+\section{The Ask}
+
+The team asks for \textbf{\NAsk{} billion VND of pre-seed funding}, equal to the largest cash deficit of the base scenario (\NAskDeficit{} billion VND) plus a 20\% buffer, enough for about \NAskRunway{} months until pilot data and Hanoi revenue support a seed round. The conservative scenario would need up to \NDeficitCons{} billion VND, so disbursement is milestone-based: the first tranche funds the pilot and Test Cards; the rest is used only once the pilot acceptance criteria are met (Table~\ref{tab:gtm}). Suitable sources: the university's startup fund, healthcare angel investors and incubation programmes.
+
+\begin{table}[H]
+\centering\small
+\caption{Use of pre-seed funds}\label{tab:sudungvon}
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}cY@{}}
+\toprule
+\textbf{Item} & \textbf{Share} & \textbf{Content}\\\midrule
+Product and AI & \NUseProductAi\% & Complete phase 1, region and draft models, capture-card connection, stable app\\
+Pilot and sales & \NUsePilotSales\% & Concierge at 2–3 clinics, endoscope distributors, referral programme\\
+Compliance and regulatory & \NUseComplianceRegulatory\% & Personal-data impact assessment, medical-device classification advice, phase-2 dossier\\
+Operations and support & \NUseOpsSupport\% & Cloud infrastructure, Zalo OA, customer support\\
+Buffer & \NUseBuffer\% & Schedule risk\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{In return, investors receive} after 18 months: real pilot data replacing the simulation (time saved, write-offs, activation, retention), \NClinicsBaseOne–\NClinicsBaseTwo{} paying clinics, a regulatory dossier for phase 2, and a clear decision on specialty expansion.
+\end{document}

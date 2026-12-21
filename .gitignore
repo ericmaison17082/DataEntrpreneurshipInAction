@@ -1,0 +1,34 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/interim/
+data/ear_images/
+outputs/models/
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.run.xml
+*-blx.bib
+*.synctex.gz
+
+# Không publish: hướng dẫn/prompt cho trợ lý AI
+AGENTS.md
+.github/copilot-instructions.md
+docs/prompts/
+
+# LaTeX build phụ (giữ ScopericFlo_*.pdf)
+report_*/main.pdf
+*.fls
+*.fdb_latexmk
+
+# File khóa tạm của Office
+~$*
+
+# Sinh ra khi pip install -e
+*.egg-info/

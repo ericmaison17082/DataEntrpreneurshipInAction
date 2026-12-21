@@ -1,0 +1,132 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+This chapter presents the data experiments used to test the feasibility of the three modules. All source code is in the \code{ENT_Copilot} folder; every metric is written to a single file, \code{experiment_results.json}, and enters the report through auto-generated macros.
+
+\section{Data}
+
+\begin{table}[H]
+\centering\small
+\caption{Data sources of the experiments}\label{tab:dulieu}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.9cm}L{2.3cm}YL{2.4cm}@{}}
+\toprule
+\textbf{Dataset} & \textbf{Type} & \textbf{Content and audit findings} & \textbf{Used for}\\\midrule
+ENTRep \cite{S11} & Real, public & \NEntImages{} ENT endoscopy images of \NEntPatients{} patients, 7 anatomical regions, Vietnamese and English descriptions & Region recognition, terminology library, follow-up comparison\\
+5-class ear endoscopy \cite{S13} & Real, public & \NOtoImages{} images but only about \NOtoGroups{} originals (the rest are rotated/flipped copies), \NOtoDup{} exact duplicates & Reference classification and Grad-CAM (phase 2)\\
+Open-Meteo \cite{S19} & Real, public & Daily PM2.5, PM10, AQI, temperature and humidity for Hanoi, \NSimDays{} days (2023–2026), no missing days & Environment variables for simulation, forecasting\\
+Drug catalogue, prices & Real, sourced & 30 ENT active ingredients; \NSimSkus{} SKUs in the simulated cabinet, \NSimSkusAssumed{} without a listed price (assumed price) & Cabinet, costs\\
+2-chair clinic & \textbf{\textcolor{sfred}{Simulated}} & \NSimVisits{} visits and \NSimRxLines{} prescription lines over \NSimOpenDays{} open days & Forecasting, cabinet backtest\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{An important data-quality finding.} When images are hashed in a rotation- and flip-invariant way, the 5-class ear dataset collapses to about \NOtoGroups{} original image groups. If training and test sets were split randomly by image, rotated copies of the same image would appear in both sets and accuracy would be inflated. All computer-vision experiments therefore split by \emph{original image group} (5-class dataset) and by \emph{patient} (ENTRep).
+
+\section{Simulating clinic operations}
+
+Because no real operational data exist yet, the team simulated a 2-chair clinic over \NSimDays{} days, with real environmental data. Daily visits follow a negative binomial distribution whose mean depends on month, weekend, Tết, PM2.5 averaged over lags 1–3 days (+4\% per 10~µg/m³, within the 0.84\%–10\% range in the literature \cite{S16}) and temperature swings at season changes. Each visit is assigned a condition, whether endoscopy is performed, adult or child, and then a prescription from 7 template protocols. Result: \NSimVisitsDay{} visits per open day on average (95th percentile \NSimVisitsPNinetyFive{}), child share \NSimChildShare\%, and a correlation of \NSimCorrPM{} between visits and PM2.5 (Figure~\ref{fig:sim}). All parameters are in Appendix~\ref{ch:giadinh}; the template protocols need approval by the advisory doctor.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{sim_check.png}
+\caption{Check of simulated data: visits and PM2.5, seasonality, case mix by PM2.5 level \SIM}\label{fig:sim}
+\end{figure}
+
+\section{Computer-vision experiments}
+
+The endoscopy module has four tasks, designed to run on a CPU:
+\begin{enumerate}
+\item \textbf{Blur filtering}: sharpness score (variance of the Laplacian and high-frequency energy); a synthetic blurred set (Gaussian and motion blur) is used to choose the threshold by F1. Result: test F1 = \NCvBlurFOne.
+\item \textbf{Anatomical region recognition} on ENTRep (7 classes, split by patient, fine-tuned \mbox{MobileNetV3}, \emph{no} horizontal flipping because labels are left/right): accuracy \NCvRegionAcc\%, macro-F1 \NCvRegionFOne.
+\item \textbf{5-class ear condition classification and Grad-CAM} (phase 2, split by original image group): accuracy \NCvOtoAcc\%, macro-F1 \NCvOtoFOne.
+\item \textbf{Retrieval-based draft description}: find the nearest images of the same region in ENTRep and combine their descriptions; Recall@5 = \NCvDraftRecallFive\%.
+\end{enumerate}
+The “[chờ P3]” (pending phase 3) cells will be filled automatically once the responsible member finishes the runs on a machine with internet access to download model weights. The current web demo uses a provisional blur threshold chosen on ENTRep images and their synthetically blurred versions.
+
+\section{Forecasting visits and drug demand}
+
+\textbf{Design.} Every Sunday evening, forecast the next 7 days (Monday to Sunday). Walk-forward backtest over the last \NFcOrigins{} weeks (21/12/2025–20/12/2026), refitting every 4 weeks using only observed data. Three models are compared: \emph{Seasonal Naive} (same weekday last week), \emph{Ridge} and \emph{LightGBM}, each with three feature sets: calendar only; plus PM2.5 observed up to the forecast date; plus the actual PM2.5 of the target day (upper bound, equivalent to a perfect AQI forecast). Because the data are simulated, the true expected value of each day is known, so the \emph{theoretical limit} – the error that cannot be reduced because of random noise – can be computed.
+
+\begin{table}[H]
+\centering\small
+\caption{Visit forecast error 1–7 days ahead (MAE: visits/day), open days \SIM}\label{tab:forecast}
+\begin{tabularx}{\textwidth}{@{}Ycc L{3.3cm}@{}}
+\toprule
+\textbf{Model} & \textbf{MAE} & \textbf{MAPE (\%)} & \textbf{Note}\\\midrule
+Seasonal Naive & \NFcMaeNaive & \NFcMapeNaive & baseline\\
+Ridge – calendar & \textbf{\NFcMaeRidgeCal} & \textbf{\NFcMapeRidgeCal} & best, deployable\\
+Ridge – calendar + observed PM2.5 & \NFcMaeRidgeObs & – & \\
+LightGBM – calendar & \NFcMaeLgbmCal & – & \\
+LightGBM – calendar + observed PM2.5 & \NFcMaeLgbmObs & \NFcMapeLgbmObs & \\
+LightGBM – + target-day PM2.5 (upper bound) & \NFcMaeLgbmOracle & \NFcMapeLgbmOracle & needs AQI forecast\\
+Theoretical limit (true expectation) & \NFcMaeFloor & \NFcMapeFloor & only with simulated data\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{forecast_backtest.png}
+\caption{Weekly visits and forecasts; error by forecast horizon \SIM}\label{fig:forecast}
+\end{figure}
+
+The calendar-only Ridge model reduces error by \NFcGainVsNaive\% compared with Seasonal Naive and is only \NFcGapFloor\% above the theoretical limit. Errors at $h=6,7$ are higher because those are Saturday and Sunday, busier days, not because the horizon is longer. Observed PM2.5 barely helps (\NFcEnvGainLgbm\% with LightGBM); the actual PM2.5 of the target day reduces error by \NFcOracleGain\%. \textbf{Peak weeks} (weekly total $\geq$ \NPeakThr{} visits, \NPeakWeeks{}/\NPeakNWeeks{} weeks) are hard to predict: the best F1 is \NPeakFOneOracle, and even knowing the true expectation only gives \NPeakFOneMu{} – most week-to-week variation is random. For drug demand, multiplying the visit forecast by drugs per visit (last 56 days) gives a weekly error of \NDrugWapeTd\% versus \NDrugWapeNaive\% for “last week”.
+
+\section{Drug-cabinet backtest: manual versus FEFO and forecasting}
+
+\textbf{Design.} 52 weeks × \NInvReps{} replications with the same demand, opening stock and supplier (delivery in 1–3 days, lots arrive with 35–95\% of shelf life left). Three policies:
+\begin{itemize}
+\item \textbf{Manual}: stock check on Sundays, top up to a fixed level of 2 weeks of last year's average consumption, random lot picking regardless of expiry – describing notebook/Excel practice;
+\item \textbf{FEFO, fixed par level}: as above but issuing the earliest-expiring lot first, to isolate the benefit of FEFO;
+\item \textbf{FEFO + forecast}: top up to a 10-day forecast plus safety stock $z\sigma$ ($z=1.65$), excluding soon-to-expire lots from usable stock.
+\end{itemize}
+Costs include expired stock, a holding cost of 20\%/year and gross margin lost on stock-outs \gd.
+
+\begin{table}[H]
+\centering\small
+\caption{Drug-cabinet backtest over 52 weeks, mean of \NInvReps{} replications \SIM}\label{tab:inventory}
+\begin{tabularx}{\textwidth}{@{}Ycc@{}}
+\toprule
+\textbf{Metric} & \textbf{Manual} & \textbf{FEFO + forecast}\\\midrule
+Prescription fill rate (\%) & \NInvManualFill & \NInvFcFill\\
+Days with at least 1 SKU out of stock & \NInvManualOut & \NInvFcOut\\
+Average inventory (million VND) & \NInvManualValue & \NInvFcValue\\
+Total cost/year (million VND) & \NInvManualCost & \NInvFcCost\\
+Expired stock (million VND) & \NInvManualExp & \NInvFcExp\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{inventory_tradeoff.png}
+\caption{Inventory versus service-level trade-off: manual by weeks of cover, FEFO + forecast by factor $z$ \SIM}\label{fig:tradeoff}
+\end{figure}
+
+FEFO + forecast cuts the capital tied up in the cabinet by \NInvValueRed\% at a slightly lower fill rate. A fairer comparison is at \emph{equal service level} (Figure~\ref{fig:tradeoff}): the FEFO + forecast curve is always to the left, with \NInvEqLow–\NInvEqHigh\% less inventory. With 10 fast-moving SKUs and a 2-week par level, \textbf{no stock expires} under either policy. The team ran an extra stress scenario: the clinic buys in bulk every \NStressCover{} weeks for discounts and receives lots with only 10–50\% of shelf life left. In that case the manual policy writes off \NStressManualExp{} million VND of drugs per year, while FEFO (even with the same par level) writes off nothing (Figure~\ref{fig:inventorycmp}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{inventory_comparison.png}
+\caption{Three drug-cabinet policies in the base and stress scenarios \SIM}\label{fig:inventorycmp}
+\end{figure}
+
+\section{What – So what – Now what}
+
+\begin{table}[H]
+\centering\small
+\caption{Lessons from the experiments in the What – So what – Now what format}\label{tab:wsn}
+\begin{tabularx}{\textwidth}{@{}L{1.6cm}Y@{}}
+\toprule
+\textbf{What} & Calendar-based forecasting is already close to the theoretical limit; observed PM2.5 adds no information, target-day PM2.5 adds \NFcOracleGain\%. Peak weeks are mostly random. FEFO + forecast reduces inventory capital; expiry write-offs only appear with bulk buying and short-dated lots.\\\midrule
+\textbf{So what} & (1) The value of the forecasting module is “good-enough, automatic ordering”, not “AI that predicts epidemic weeks”; the pitch does not promise that. (2) To use PM2.5, the model needs 5–7-day AQI \emph{forecasts}, not today's measurement. (3) The expiry pain depends on purchasing habits and remaining shelf life at delivery – assumptions that must be validated. (4) The environmental result partly reflects the +4\%/10~µg/m³ assumption in the simulation.\\\midrule
+\textbf{Now what} & Cabinet Test Card: collect 6–12 months of purchase invoices and dispensing records from 2–3 clinics to measure purchasing cycles, remaining shelf life and annual write-offs. Feed Open-Meteo AQI forecasts into the model. Add slow-moving drugs once real data exist. Let the clinic owner choose $z$.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Limitations}
+
+Operational data are simulated; the PM2.5 effect, case mix and protocols are assumptions. PM2.5 comes from the CAMS model at roughly 40~km resolution, not station measurements, so it varies less than reality. The simulated cabinet has only 10 fast-moving SKUs and does not model distributor discounts, returns of near-expiry stock or errors in manual records. The 5-class ear dataset is foreign, from a single device, and has not been clinically validated in Vietnam.
+\end{document}

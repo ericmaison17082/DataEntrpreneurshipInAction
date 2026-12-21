@@ -1,0 +1,64 @@
+\documentclass[../main.tex]{subfiles}
+\begin{document}
+
+\section{Giả định chính}
+
+Kế hoạch tài chính 3 năm được tính bằng mô hình theo tháng (\code{business/financials.py}) từ các giả định ở Phụ lục~\ref{ch:giadinh}. Các giả định quan trọng: giá gói Cơ bản \NPriceBasic{} và Nâng cao \NPriceAdv{} nghìn đồng/tháng, 50\% khách hàng chọn gói Nâng cao, phí cài đặt 2 triệu đồng (giá vốn capture card 900 nghìn đồng), chi phí phục vụ 150 nghìn đồng/phòng khám/tháng, tỷ lệ rời bỏ 2\%/tháng, CAC \NCac{} triệu đồng. Năm 1 bốn thành viên sáng lập làm bán thời gian với phụ cấp; năm 2 có 3 người toàn thời gian; năm 3 có 4 người và 1 nhân sự hỗ trợ khách hàng. Năm 2 dự trù 150 triệu đồng cho thủ tục công bố TTBYT của tính năng giai đoạn 2.
+
+Ba kịch bản khác nhau ở tốc độ có khách hàng (số phòng khám trả phí cuối năm): \emph{thận trọng} \NClinicsConsOne{} / \NClinicsConsTwo{} / \NClinicsConsThree; \emph{cơ sở} \NClinicsBaseOne{} / \NClinicsBaseTwo{} / \NClinicsBaseThree; \emph{lạc quan} \NClinicsOptOne{} / \NClinicsOptTwo{} / \NClinicsOptThree.
+
+\section{Kết quả kinh doanh dự kiến}
+
+\begin{table}[H]
+\centering\small
+\caption{Doanh thu, chi phí hoạt động và EBITDA theo kịch bản (triệu đồng) \gd}\label{tab:taichinh}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Kịch bản} & \textbf{Chỉ tiêu} & \textbf{Năm 1} & \textbf{Năm 2} & \textbf{Năm 3}\\\midrule
+\multirow{4}{*}{Thận trọng} & Phòng khám cuối năm & \NClinicsConsOne & \NClinicsConsTwo & \NClinicsConsThree\\
+ & Doanh thu & \NRevConsOne & \NRevConsTwo & \NRevConsThree\\
+ & Chi phí hoạt động (gồm CAC) & \NOpexConsOne & \NOpexConsTwo & \NOpexConsThree\\
+ & EBITDA & \NEbitdaConsOne & \NEbitdaConsTwo & \NEbitdaConsThree\\\midrule
+\multirow{4}{*}{\textbf{Cơ sở}} & Phòng khám cuối năm & \NClinicsBaseOne & \NClinicsBaseTwo & \NClinicsBaseThree\\
+ & Doanh thu & \NRevBaseOne & \NRevBaseTwo & \NRevBaseThree\\
+ & Chi phí hoạt động (gồm CAC) & \NOpexBaseOne & \NOpexBaseTwo & \NOpexBaseThree\\
+ & EBITDA & \NEbitdaBaseOne & \NEbitdaBaseTwo & \NEbitdaBaseThree\\\midrule
+\multirow{4}{*}{Lạc quan} & Phòng khám cuối năm & \NClinicsOptOne & \NClinicsOptTwo & \NClinicsOptThree\\
+ & Doanh thu & \NRevOptOne & \NRevOptTwo & \NRevOptThree\\
+ & Chi phí hoạt động (gồm CAC) & \NOpexOptOne & \NOpexOptTwo & \NOpexOptThree\\
+ & EBITDA & \NEbitdaOptOne & \NEbitdaOptTwo & \NEbitdaOptThree\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{financials.png}
+\caption{Doanh thu và EBITDA 3 năm theo ba kịch bản \gd}\label{fig:taichinh}
+\end{figure}
+
+\textbf{Diễn giải.} Biên lợi nhuận gộp của sản phẩm cao (\NGmBaseThree\% năm 3 kịch bản cơ sở) nhưng quy mô ngách nhỏ, nên EBITDA âm trong cả ba năm ở kịch bản thận trọng và cơ sở. Kịch bản cơ sở đạt hòa vốn dòng tiền hoạt động hằng tháng ở tháng \NBreakevenBase{}; kịch bản lạc quan ở tháng \NBreakevenOpt{} và có EBITDA dương năm 3. Năm 2 là năm lỗ nhiều nhất do tăng nhân sự toàn thời gian và chi phí công bố TTBYT. Điều này khẳng định lại kết luận ở Chương~\ref{ch:thitruong}: \SF{} chỉ bền vững khi mở rộng ra ngoài Hà Nội và ngoài chuyên khoa TMH; Hà Nội là nơi chứng minh mô hình.
+
+\textbf{Độ nhạy.} Hai biến ảnh hưởng mạnh nhất là tốc độ có khách hàng và tỷ lệ rời bỏ. Nếu tỷ lệ rời bỏ gấp đôi (4\%/tháng), LTV giảm một nửa nhưng LTV/CAC vẫn trên 3 lần; nếu CAC gấp ba (9 triệu đồng), thời gian hoàn vốn CAC vẫn dưới một năm. Rủi ro lớn hơn là \emph{không đủ phòng khám chịu dùng}, nên mọi khoản chi lớn được gắn với cột mốc pilot.
+
+\section{Đề nghị gọi vốn (The Ask)}
+
+Nhóm đề nghị \textbf{\NAsk{} tỷ đồng vốn pre-seed}, tương ứng thâm hụt tiền mặt lớn nhất của kịch bản cơ sở (\NAskDeficit{} tỷ đồng) cộng 20\% dự phòng, đủ cho khoảng \NAskRunway{} tháng hoạt động tới khi có số liệu pilot và doanh thu Hà Nội để gọi vòng seed. Kịch bản thận trọng cần tới \NDeficitCons{} tỷ đồng, nên giải ngân được chia theo cột mốc: phần đầu cho pilot và Test Card; phần sau chỉ dùng khi đạt tiêu chí nghiệm thu của giai đoạn pilot (Bảng~\ref{tab:gtm}). Nguồn vốn phù hợp: quỹ hỗ trợ khởi nghiệp của trường, nhà đầu tư thiên thần trong ngành y tế, chương trình ươm tạo.
+
+\begin{table}[H]
+\centering\small
+\caption{Sử dụng vốn pre-seed}\label{tab:sudungvon}
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}cY@{}}
+\toprule
+\textbf{Hạng mục} & \textbf{Tỷ trọng} & \textbf{Nội dung}\\\midrule
+Sản phẩm và AI & \NUseProductAi\% & Hoàn thiện giai đoạn 1, mô hình nhận vùng và bản nháp, kết nối capture card, ứng dụng ổn định\\
+Pilot và bán hàng & \NUsePilotSales\% & Concierge tại 2–3 phòng khám, đại lý máy nội soi, chương trình giới thiệu\\
+Tuân thủ và pháp lý & \NUseComplianceRegulatory\% & Đánh giá tác động dữ liệu cá nhân, tư vấn phân loại TTBYT, chuẩn bị hồ sơ giai đoạn 2\\
+Vận hành và hỗ trợ & \NUseOpsSupport\% & Hạ tầng đám mây, Zalo OA, hỗ trợ khách hàng\\
+Dự phòng & \NUseBuffer\% & Rủi ro chậm tiến độ\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Đổi lại, nhà đầu tư nhận được} sau 18 tháng: số liệu pilot thật thay cho mô phỏng (thời gian tiết kiệm, giá trị thuốc hủy, kích hoạt, giữ chân), \NClinicsBaseOne–\NClinicsBaseTwo{} phòng khám trả phí, hồ sơ pháp lý cho giai đoạn 2, và quyết định rõ ràng về mở rộng chuyên khoa.
+\end{document}

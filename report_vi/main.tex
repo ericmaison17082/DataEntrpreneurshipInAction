@@ -1,0 +1,139 @@
+% Báo cáo Kế hoạch kinh doanh ScopericFlo – bản tiếng Việt (dựa trên template latex_mau)
+% Biên dịch: pdflatex main → bibtex main → pdflatex main → pdflatex main
+\documentclass[a4paper,13pt]{report}
+\usepackage{scrextend}
+\changefontsizes{13pt}
+\usepackage[utf8]{vietnam}
+\usepackage[top=2cm, bottom=2cm, left=3.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{indentfirst}
+\usepackage{amsmath,amssymb}
+\usepackage{times}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{subfiles}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{chngcntr}
+\usepackage{multirow}
+\usepackage{fancyhdr}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{xurl}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{placeins}
+
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{00B1}{\ensuremath{\pm}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{00B5}{\ensuremath{\mu}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B0}{\ensuremath{^\circ}}
+\definecolor{sfblue}{HTML}{84A9C9}
+\definecolor{sfbluedark}{HTML}{4F7CA3}
+\definecolor{sfdark}{HTML}{3D3832}
+\definecolor{sfcream}{HTML}{F8F6EE}
+\definecolor{sfred}{HTML}{C0504D}
+
+\usepackage[backend=bibtex,style=ieee]{biblatex}
+\addbibresource{../shared/references.bib}
+
+\input{../shared/numbers_vi.tex}   % mọi con số lấy từ experiment_results.json
+\newcommand{\SIM}{\textbf{\textcolor{sfred}{[MÔ PHỎNG]}}}
+\newcommand{\gd}{\textit{(giả định)}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\setlength{\emergencystretch}{3em}
+\hyphenation{ENTRep LightGBM Streamlit Open-Meteo}
+\newcommand{\SF}{\textbf{ScopericFlo}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\headheight}{16pt}
+
+\titleformat{\chapter}[hang]{\centering\bfseries\large}{CHƯƠNG \thechapter.\ }{0pt}{}[]
+\titlespacing*{\chapter}{0pt}{-20pt}{14pt}
+\titleformat{\section}[hang]{\bfseries}{\thechapter.\arabic{section}\ \ \ }{0pt}{}[]
+\titlespacing{\section}{0pt}{\parskip}{0.4\parskip}
+\titleformat{\subsection}[hang]{\bfseries\itshape}{\thechapter.\arabic{section}.\arabic{subsection}\ \ \ }{0pt}{}[]
+\titlespacing{\subsection}{0pt}{\parskip}{0.3\parskip}
+
+\usepackage{hyperref}
+\hypersetup{pdfborder={0 0 0}, pdftitle={ScopericFlo – Kế hoạch kinh doanh}, pdfauthor={Nhóm ScopericFlo – IT5305E}}
+\usepackage[all]{hypcap}
+\graphicspath{{../outputs/figures/vi/}{hinh/}{../outputs/screenshots/}}
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+\onehalfspacing
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{15pt}
+\setlist{itemsep=1pt, topsep=2pt}
+\renewcommand{\arraystretch}{1.18}
+
+\begin{document}
+\subfile{chuong/0_bia}
+
+\pagenumbering{arabic}
+\subfile{chuong/0_tom_tat}
+
+\renewcommand*\contentsname{MỤC LỤC}
+\titlecontents{chapter}[0cm]{\bfseries\vspace{0.2cm}}{CHƯƠNG \thecontentslabel.\ }{}{\titlerule*[0.3pc]{.}\contentspage}
+\titlecontents{section}[0.4cm]{\vspace{0.05cm}}{\thecontentslabel\ \ }{}{\titlerule*[0.3pc]{.}\contentspage}
+\tableofcontents
+\clearpage
+\renewcommand{\listfigurename}{DANH MỤC HÌNH VẼ}
+\listoffigures
+\renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}
+\listoftables
+\clearpage
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\leftmark}
+\fancyfoot[R]{\thepage}
+
+\chapter{TỔNG QUAN DỰ ÁN}\label{ch:tongquan}
+\subfile{chuong/1_tong_quan}
+\chapter{KHÁCH HÀNG VÀ THỊ TRƯỜNG}\label{ch:thitruong}
+\subfile{chuong/2_thi_truong}
+\chapter{GIẢI PHÁP VÀ SẢN PHẨM}\label{ch:giaiphap}
+\subfile{chuong/3_giai_phap}
+\chapter{THỰC NGHIỆM DỮ LIỆU VÀ MVP}\label{ch:thucnghiem}
+\subfile{chuong/4_thuc_nghiem}
+\chapter{MÔ HÌNH KINH DOANH}\label{ch:kinhdoanh}
+\subfile{chuong/5_kinh_doanh}
+\chapter{TĂNG TRƯỞNG VÀ ĐO LƯỜNG}\label{ch:tangtruong}
+\subfile{chuong/6_tang_truong}
+\chapter{KẾ HOẠCH TÀI CHÍNH VÀ GỌI VỐN}\label{ch:taichinh}
+\subfile{chuong/7_tai_chinh}
+\chapter{ĐỘI NGŨ, ĐẠO ĐỨC DỮ LIỆU VÀ RỦI RO}\label{ch:doingu}
+\subfile{chuong/8_doi_ngu_rui_ro}
+\chapter{KẾT LUẬN}\label{ch:ketluan}
+\subfile{chuong/9_ket_luan}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+\setcounter{biburllcpenalty}{100}\setcounter{biburlucpenalty}{200}\setcounter{biburlnumpenalty}{100}
+{\small\printbibliography[title={TÀI LIỆU THAM KHẢO}]}
+
+\clearpage
+\appendix
+\titleformat{\chapter}[hang]{\centering\bfseries\large}{PHỤ LỤC \thechapter.\ }{0pt}{}[]
+\titlecontents{chapter}[0cm]{\bfseries\vspace{0.2cm}}{PHỤ LỤC \thecontentslabel.\ }{}{\titlerule*[0.3pc]{.}\contentspage}
+\chapter{BỘ CÂU HỎI PHỎNG VẤN BÁC SĨ TAI MŨI HỌNG}\label{ch:phongvan}
+\subfile{chuong/pl_a_phong_van}
+\chapter{BẢNG GIẢ ĐỊNH VÀ NGUỒN SỐ LIỆU}\label{ch:giadinh}
+\subfile{chuong/pl_b_gia_dinh}
+\end{document}
