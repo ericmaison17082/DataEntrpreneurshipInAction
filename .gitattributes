@@ -1,0 +1,11 @@
+# Repo lưu LF; tránh diff cả file chỉ vì khác xuống dòng giữa các máy
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+*.png binary
+*.PNG binary
+*.jpg binary
+*.pdf binary
+*.pptx binary
+*.xlsx binary
