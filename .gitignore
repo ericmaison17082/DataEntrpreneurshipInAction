@@ -2,7 +2,12 @@
 __pycache__/
 *.pyc
 data/raw/
-data/interim/
+data/interim/*
+# Bản tổng hợp, không có mã bệnh nhân: cần để sinh số cho báo cáo và chạy tab dự báo
+!data/interim/data_audit.json
+!data/interim/forecast_next7.csv
+!data/interim/forecast_sku_daily.csv
+!data/interim/forecast_visits_test.csv
 data/ear_images/
 outputs/models/
 *.aux
@@ -32,3 +37,6 @@ report_*/main.pdf
 
 # Sinh ra khi pip install -e
 *.egg-info/
+
+# pytest
+.pytest_cache/

@@ -1,0 +1,34 @@
+{
+  "entrep": {
+    "n_images": 566,
+    "class_counts": {
+      "nose-left": 180,
+      "nose-right": 128,
+      "vc-open": 80,
+      "vc-closed": 62,
+      "ear-left": 45,
+      "ear-right": 44,
+      "throat": 27
+    },
+    "exact_duplicate_images": 0,
+    "n_groups": 286,
+    "largest_group_size": 11,
+    "largest_group_share": 0.0194,
+    "cross_label_groups": 129
+  },
+  "otoscopy5": {
+    "n_images": 3014,
+    "class_counts": {
+      "Myringosclerosis": 605,
+      "Normal": 604,
+      "Chronic_Otitis_Media": 602,
+      "Cerumen_Impaction": 602,
+      "Acute_Otitis_Media": 601
+    },
+    "exact_duplicate_images": 92,
+    "n_groups": 354,
+    "largest_group_size": 60,
+    "largest_group_share": 0.0199,
+    "cross_label_groups": 4
+  }
+}

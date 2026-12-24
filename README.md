@@ -2,6 +2,10 @@
 
 Đồ án IT5305E – Đại học Bách Khoa Hà Nội. Xem `KE_HOACH_THUC_HIEN.md` (kế hoạch 9 phase).
 
+**Nhóm:** Đào Mai Sơn (trưởng nhóm), Nguyễn Thị Nhã Linh, Nguyễn Minh Dương, Nguyễn Đức Anh, Ngô Minh Tiến.
+
+**Thành viên mới clone repo:** đọc [`CONTRIBUTING.md`](CONTRIBUTING.md) trước. Cần thêm gói file gửi riêng thì app mới chạy đủ.
+
 ## Cài đặt (Windows, VS Code)
 ```powershell
 cd D:\KHDL_2026B\IT5305E\ENT_Copilot
@@ -23,7 +27,10 @@ Hoặc trong VS Code: `Ctrl+Shift+P` → *Tasks: Run Task* → chọn task theo 
 | 4b. Backtest tủ thuốc | `python -m ent_copilot.inventory.backtest` | JSON `inventory.*` |
 | 4c. Biểu đồ Phase 4 | `python -m ent_copilot.viz.phase4_figures` | `outputs/figures/{vi,en}/forecast_backtest.png`, `inventory_*.png` |
 | 5. Web demo | `streamlit run app/streamlit_app.py` (hoặc `run_demo.bat`) | 4 tab, mở http://localhost:8501 |
-| 3, 6+ | (sẽ thêm theo từng Phase) | |
+| 3. Thị giác máy tính | theo `docs/giao_thuc_cv.md` (chưa chạy) | JSON `cv.*` |
+| 6–7. Báo cáo VI, EN | `build_reports.bat` | PDF trong `report_vi/`, `report_en/`; `outputs/consistency_report.md` |
+| 8. Pitch deck | `python slides/build_deck.py` (cần `slide.pptx` ở thư mục cha) | `slides/ScopericFlo_PitchDeck.pptx`, lời nói, Q&A |
+| Kiểm tra | `pytest`; trước khi nộp: `pytest -m nop_bai` | danh sách lỗi còn lại |
 
 ## Cấu trúc
 ```

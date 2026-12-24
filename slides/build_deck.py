@@ -212,7 +212,6 @@ def build(template: Path, out: Path):
 
     fv = R["forecast"]["visits"]
     bt = R["inventory"]["backtest"]
-    st = R["inventory"]["stress"]
     mk = R["business"]["market"]
     ue = R["business"]["unit_economics"]
     val = R["business"]["value_to_clinic"]
@@ -304,30 +303,31 @@ def build(template: Path, out: Path):
                              f"{vn(fv['by_model']['seasonal_naive']['mae'], 1)} lượt/ngày (−{vn(fv['best_vs_naive_mae_reduction_pct'], 1)}%), "
                              f"cách giới hạn lý thuyết {vn(fv['best_gap_to_floor_pct'], 1)}%"], size=20)
     set_text(shape(sl, 34), ["Tủ thuốc FEFO + dự báo"], size=26)
-    set_text(shape(sl, 33), [f"Tồn kho −{vn(bt['avg_inv_value_reduction_pct'], 1)}%; cùng mức phục vụ −{vn(eq_lo, 1)}–{vn(eq_hi, 1)}%. "
-                             f"Mua đợt lớn: tránh {tr('inventory.stress.fefo_only_expired_saving_vnd_year')} tr thuốc hủy/năm"],
-             size=20)
+    pol = bt["policies"]
+    so_m, so_f = (pol[x]["stockout_days"]["mean"] for x in ("manual", "fefo_forecast"))
+    set_text(shape(sl, 33), [f"Tồn kho −{vn(bt['avg_inv_value_reduction_pct'], 1)}%, nhưng ngày thiếu thuốc {vn(so_m, 1)} → "
+                             f"{vn(so_f, 1)}/năm, tổng chi phí không khác biệt. Cùng mức phục vụ: tồn kho "
+                             f"−{vn(eq_lo, 1)}–{vn(eq_hi, 1)}%"], size=20)
     remove(sl, 6)
     cd = CategoryChartData()
-    cd.categories = ["Cơ sở", "Mua đợt lớn + lô ngắn hạn"]
-    pol = bt["policies"]
-    cd.add_series("Thủ công", (round(pol["manual"]["avg_inv_value"]["mean"] / 1e6, 1),
-                               round(st["policies"]["manual"]["avg_inv_value"]["mean"] / 1e6, 1)))
-    cd.add_series("FEFO + dự báo", (round(pol["fefo_forecast"]["avg_inv_value"]["mean"] / 1e6, 1),
-                                    round(st["policies"]["fefo_forecast"]["avg_inv_value"]["mean"] / 1e6, 1)))
+    cd.categories = ["Lấy số tuần trước", "ScopericFlo", "Giới hạn lý thuyết"]
+    cd.add_series("Sai số", (round(fv["by_model"]["seasonal_naive"]["mae"], 1),
+                             round(fv["by_model"][fv["best_realistic_model"]]["mae"], 1),
+                             round(fv["noise_floor_mae"], 1)))
     gf = sl.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(11.3), Inches(4.75), Inches(8.0), Inches(6.0), cd)
     ch = gf.chart
-    style_chart(ch)
+    style_chart(ch, legend=False)
     ch.has_title = True
-    ch.chart_title.text_frame.text = "Tồn kho bình quân (triệu đồng) – MÔ PHỎNG"
+    ch.chart_title.text_frame.text = "Sai số dự báo (lượt khám/ngày) – MÔ PHỎNG"
     ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(16)
     ch.chart_title.text_frame.paragraphs[0].runs[0].font.bold = True
-    for ser, col in zip(ch.series, (RED, BLUE_D)):
-        ser.format.fill.solid(); ser.format.fill.fore_color.rgb = col
+    for pt, col in enumerate((LIGHT, BLUE_D, LIGHT)):
+        f = ch.series[0].points[pt].format.fill
+        f.solid(); f.fore_color.rgb = col
     pl = ch.plots[0]
     pl.gap_width = 60
     pl.has_data_labels = True
-    pl.data_labels.number_format = '#,##0'
+    pl.data_labels.number_format = '0.0'
     pl.data_labels.number_format_is_linked = False
     pl.data_labels.position = XL_LABEL_POSITION.OUTSIDE_END
     pl.data_labels.font.size = Pt(14)
@@ -335,9 +335,9 @@ def build(template: Path, out: Path):
                        f"Dự báo theo lịch giảm {vn(fv['best_vs_naive_mae_reduction_pct'], 1)}% sai số so với cách lấy số tuần trước "
                        f"và chỉ cách giới hạn lý thuyết {vn(fv['best_gap_to_floor_pct'], 1)}%. Phát hiện quan trọng: PM2.5 đã quan "
                        "sát gần như không giúp thêm, nên nhóm không hứa 'AI dự báo dịch'. Ở tủ thuốc, FEFO + dự báo giảm "
-                       f"{vn(bt['avg_inv_value_reduction_pct'], 1)}% vốn nằm trong tủ. Thuốc hết hạn chỉ xuất hiện khi phòng khám "
-                       "mua theo đợt lớn và nhận lô ngắn hạn – khi đó FEFO tránh được "
-                       f"{tr('inventory.stress.fefo_only_expired_saving_vnd_year')} triệu đồng mỗi năm. Tất cả là số mô phỏng, sẽ thay "
+                       f"{vn(bt['avg_inv_value_reduction_pct'], 1)}% vốn nằm trong tủ. Mặt trái, nhóm nói thẳng: số ngày thiếu "
+                       f"ít nhất một mã thuốc tăng từ {vn(so_m, 1)} lên {vn(so_f, 1)} ngày mỗi năm, nên tổng chi phí không khác biệt. "
+                       f"So công bằng ở cùng mức phục vụ thì tồn kho thấp hơn {vn(eq_lo, 1)}–{vn(eq_hi, 1)}%. Tất cả là số mô phỏng, sẽ thay "
                        "bằng dữ liệu pilot.\n→ Chuyển: Dương sẽ trình bày cách nhóm đo lường và kiểm chứng.")
 
     # 7. Đo lường --------------------------------------------------------------------------------

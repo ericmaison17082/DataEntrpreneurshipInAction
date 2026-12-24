@@ -34,7 +34,7 @@ ScopericFlo có ba phân hệ khép kín quanh một lượt khám. Một: nhậ
 
 ## Slide 6 – Đức Anh
 
-Vì chưa có dữ liệu vận hành thật, nhóm mô phỏng một phòng khám 2 ghế trên 4 năm dữ liệu PM2.5 thật. Dự báo theo lịch giảm 26,4% sai số so với cách lấy số tuần trước và chỉ cách giới hạn lý thuyết 4,8%. Phát hiện quan trọng: PM2.5 đã quan sát gần như không giúp thêm, nên nhóm không hứa 'AI dự báo dịch'. Ở tủ thuốc, FEFO + dự báo giảm 21,5% vốn nằm trong tủ. Thuốc hết hạn chỉ xuất hiện khi phòng khám mua theo đợt lớn và nhận lô ngắn hạn – khi đó FEFO tránh được 48,4 triệu đồng mỗi năm. Tất cả là số mô phỏng, sẽ thay bằng dữ liệu pilot.
+Vì chưa có dữ liệu vận hành thật, nhóm mô phỏng một phòng khám 2 ghế trên 4 năm dữ liệu PM2.5 thật. Dự báo theo lịch giảm 26,4% sai số so với cách lấy số tuần trước và chỉ cách giới hạn lý thuyết 4,8%. Phát hiện quan trọng: PM2.5 đã quan sát gần như không giúp thêm, nên nhóm không hứa 'AI dự báo dịch'. Ở tủ thuốc, FEFO + dự báo giảm 21,5% vốn nằm trong tủ. Mặt trái, nhóm nói thẳng: số ngày thiếu ít nhất một mã thuốc tăng từ 2,2 lên 5,9 ngày mỗi năm, nên tổng chi phí không khác biệt. So công bằng ở cùng mức phục vụ thì tồn kho thấp hơn 3,5–8,7%. Tất cả là số mô phỏng, sẽ thay bằng dữ liệu pilot.
 → Chuyển: Dương sẽ trình bày cách nhóm đo lường và kiểm chứng.
 
 ## Slide 7 – Dương
